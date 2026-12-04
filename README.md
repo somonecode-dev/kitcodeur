@@ -1,0 +1,17 @@
+<div align="center">KitCodeur Typing Banner<p>
+<strong>L'atelier interactif et la boîte à outils tout-en-un pour apprendre et coder plus vite, directement dans votre navigateur.</strong>
+</p><p>
+<a href="https://kitcodeur.vercel.app">
+<img src="https://img.shields.io/badge/🚀_Ouvrir_l'application-KitCodeur-6366F1?style=for-the-badge" alt="Ouvrir KitCodeur" />
+</a>
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+<img src="https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge" alt="100% Client-Side" />
+</p></div>Pourquoi KitCodeur ?KitCodeur réunit dans une interface sombre, rapide et sans inscription :Un espace d'entraînement progressif pour les débutants (Licence 1 / autodidactes) qui veulent pratiquer HTML, CSS, Tailwind et JavaScript avec aperçu navigateur en direct.Des utilitaires du quotidien pour les développeurs web qui travaillent avec React, Express, Axios, Next.js et Docker.Confidentialité totale : tout s'exécute directement dans votre navigateur. Aucune donnée (JSON, token JWT, code) n'est envoyée sur un serveur externe.Les 8 modules inclus#OngletCe que vous pouvez faire1HTML / CSS3 parcours de 6 niveaux (18 défis) avec vérification automatique, déblocage progressif, option Tailwind CSS ON/OFF, aperçu iframe en direct et mode libre.2JS LabConsole JavaScript interactive (synchrone & async/await) + 5 exercices guidés (map, filter, reduce, destructuration, promesses) avec comparatif visuel de solution.3JSONValidation instantanée, formatage indenté (2/4 espaces ou tab), minification, tri des clés et arborescence cliquable pour copier le JSONPath.4RegexTesteur temps réel avec drapeaux (g, i, m, s), surlignage des groupes, mode remplacement, modèles prêts à l'emploi et 4 défis guidés avec vérification.5React HooksSimulateur visuel du cycle de vie React pour comprendre useState (piège du snapshot vs callback) et useEffect ([], [userId], cleanup au démontage).6API & HTTPConstructeur de requêtes générant le code prêt à copier en Axios, fetch ou Route Express, accompagné d'un guide filtrable des codes HTTP (200 à 503).7JWT & Base64Décodeur & inspecteur JWT (Header, Payload, vérification d'expiration exp) + encodeur/décodeur Base64 & Base64URL compatible UTF-8.8DockerGénérateur de Dockerfile (Node/Express ou Next.js multi-stage) avec explication ligne par ligne et commandes Docker prêtes à copier.Utilisation & DéploiementTout tient dans un seul fichier autonome (index.html), sans étape de build ni dépendances locales :# 1. Cloner le dépôt
+git clone https://github.com/somonecode-dev/kitcodeur.git
+
+# 2. Ouvrir le dossier et lancer index.html
+cd kitcodeur
+Vous pouvez ouvrir index.html directement dans votre navigateur, via Live Server dans VS Code, ou le déployer en quelques secondes sur Vercel / GitHub Pages.AuteurCréé et maintenu par @somonecode-dev.
+Si ce projet vous aide dans votre apprentissage ou votre quotidien, n'hésitez pas à lui laisser une étoile ⭐ sur GitHub !

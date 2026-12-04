@@ -1,0 +1,3330 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitCodeur — Boîte à outils Développeur &amp; Ateliers HTML, CSS, JS</title>
+  <meta name="description" content="Boîte à outils 100 % gratuite et locale pour développeurs et étudiants : formateur JSON, testeur Regex, décodeur JWT &amp; Base64, simulateur React Hooks, générateur API/Docker et parcours pratiques HTML, CSS, Tailwind et JavaScript." />
+  <meta name="keywords" content="kitcodeur, formateur json, testeur regex, decodeur jwt, base64, react hooks, exercices html css javascript, tailwind, docker, outils developpeur" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="KitCodeur — Boîte à outils Développeur &amp; Ateliers HTML, CSS, JS" />
+  <meta property="og:description" content="Formateur JSON, testeur Regex, décodeur JWT/Base64, simulateur React Hooks, générateur HTTP/Docker et 18 exercices progressifs HTML, CSS et JavaScript. 100 % privé dans votre navigateur." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KitCodeur — Boîte à outils Développeur" />
+  <meta name="twitter:description" content="Outils du quotidien et 18 ateliers pratiques HTML, CSS, Tailwind et JS pour développeurs et étudiants." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpolygon points='28,12 37,12 19,32 37,52 28,52 9,32' fill='%23F59E0B'/%3E%3Cpath d='M55,12 A20,20 0 1,0 55,52 L55,42 A10,10 0 1,1 55,22 Z' fill='%236366F1'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .json-key { color: #93c5fd; }
+    .json-string { color: #86efac; }
+    .json-number { color: #fcd34d; }
+    .json-boolean { color: #f472b6; }
+    .json-null { color: #94a3b8; font-style: italic; }
+    .tree-toggle { cursor: pointer; user-select: none; }
+    .regex-match-0 { background-color: rgba(99, 102, 241, 0.35); border-bottom: 2px solid #818cf8; border-radius: 2px; }
+    .regex-match-1 { background-color: rgba(16, 185, 129, 0.3); border-bottom: 2px solid #34d399; border-radius: 2px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-700/80 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 64 64" aria-label="Logo KitCodeur">
+            <polygon points="28,12 37,12 19,32 37,52 28,52 9,32" fill="#F59E0B"></polygon>
+            <path d="M55,12 A20,20 0 1,0 55,52 L55,42 A10,10 0 1,1 55,22 Z" fill="#6366F1"></path>
+          </svg>
+        </div>
+        <div class="flex items-baseline">
+          <span class="font-semibold text-slate-100 tracking-tight">KitCodeur</span>
+          <span class="hidden xl:inline text-xs text-slate-400 ml-2">Boîte à outils développeur</span>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden lg:flex items-center bg-slate-950/80 p-1 rounded-lg border border-slate-800" aria-label="Outils">
+        <button id="tab-web" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors bg-indigo-600 text-white shadow-sm whitespace-nowrap">
+          HTML / CSS
+        </button>
+        <button id="tab-jslab" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          JS Lab
+        </button>
+        <button id="tab-json" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          JSON
+        </button>
+        <button id="tab-regex" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          Regex
+        </button>
+        <button id="tab-react" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          React Hooks
+        </button>
+        <button id="tab-http" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          API &amp; HTTP
+        </button>
+        <button id="tab-jwt" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          JWT &amp; Base64
+        </button>
+        <button id="tab-docker" type="button" class="px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          Docker
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-medium text-slate-100 hover:border-indigo-500 transition-colors shrink-0">
+        <span id="mobile-active-label" class="text-indigo-300">HTML / CSS</span>
+        <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer (8 tabs in 2x4 grid) -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-slate-800 bg-slate-900/95 px-4 py-3">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-mobile-tab="web" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-indigo-600 text-white transition-colors">1. HTML / CSS</button>
+        <button type="button" data-mobile-tab="jslab" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">2. JS Lab</button>
+        <button type="button" data-mobile-tab="json" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">3. JSON</button>
+        <button type="button" data-mobile-tab="regex" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">4. Regex</button>
+        <button type="button" data-mobile-tab="react" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">5. React Hooks</button>
+        <button type="button" data-mobile-tab="http" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">6. API &amp; HTTP</button>
+        <button type="button" data-mobile-tab="jwt" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">7. JWT &amp; Base64</button>
+        <button type="button" data-mobile-tab="docker" class="mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors">8. Docker</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4">
+    <!-- ==================== PANEL 1: JSON ==================== -->
+    <section id="panel-json" class="flex-1 flex flex-col gap-4">
+      <!-- Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-800 rounded-xl p-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-json-format" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition-colors">
+            Formater
+          </button>
+          <button id="btn-json-minify" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+            Minifier
+          </button>
+          <button id="btn-json-sort" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+            Trier les clés
+          </button>
+          <select id="json-indent" aria-label="Indentation" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="2">2 espaces</option>
+            <option value="4">4 espaces</option>
+            <option value="tab">Tabulation</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-json-sample" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors">
+            Exemple
+          </button>
+          <button id="btn-json-clear" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors">
+            Effacer
+          </button>
+          <button id="btn-json-copy" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-medium transition-colors">
+            Copier le résultat
+          </button>
+        </div>
+      </div>
+
+      <!-- Validation Status Banner -->
+      <div id="json-status-bar" class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm bg-emerald-950/30 border-emerald-500/30 text-emerald-300">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="json-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="json-status-text" class="truncate font-medium">JSON valide</span>
+        </div>
+        <div id="json-stats" class="flex items-center gap-3 text-xs text-slate-400 font-mono-code">
+          <span>0 clés</span>
+          <span>•</span>
+          <span>0 octets</span>
+        </div>
+      </div>
+
+      <!-- Split Editor & Viewer -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
+        <!-- Input Editor -->
+        <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[360px]">
+          <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Entrée JSON</span>
+            <span id="json-line-count" class="text-xs text-slate-500 font-mono-code">1 ligne</span>
+          </div>
+          <textarea id="json-input" spellcheck="false" placeholder="Collez votre JSON ici..." class="flex-1 w-full bg-slate-950/60 p-3.5 text-xs sm:text-sm font-mono-code text-slate-200 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"></textarea>
+        </div>
+
+        <!-- Output Viewer -->
+        <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[360px]">
+          <div class="px-3.5 py-1.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+              <button id="view-formatted" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-100 transition-colors">
+                Formaté
+              </button>
+              <button id="view-tree" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors">
+                Arborescence
+              </button>
+            </div>
+            <span id="json-path-badge" class="text-xs font-mono-code text-indigo-300 truncate max-w-[220px]" title="Cliquez sur un nœud en vue Arborescence pour copier son JSONPath"></span>
+          </div>
+
+          <div id="json-output-formatted" class="flex-1 p-3.5 overflow-auto font-mono-code text-xs sm:text-sm leading-relaxed whitespace-pre bg-slate-950/40"></div>
+          <div id="json-output-tree" class="hidden flex-1 p-3.5 overflow-auto font-mono-code text-xs sm:text-sm leading-relaxed bg-slate-950/40"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: REGEX ==================== -->
+    <section id="panel-regex" class="hidden flex-1 flex flex-col gap-4">
+      <!-- Pattern Input & Flags -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="flex-1 flex items-center bg-slate-950 border border-slate-700 focus-within:border-indigo-500 rounded-lg px-3 py-2 gap-1.5">
+            <span class="text-slate-500 font-mono-code text-sm select-none">/</span>
+            <input id="regex-pattern" type="text" spellcheck="false" placeholder="Entrez votre expression régulière..." class="flex-1 bg-transparent text-sm font-mono-code text-slate-100 placeholder-slate-600 focus:outline-none min-w-0" />
+            <span class="text-slate-500 font-mono-code text-sm select-none">/</span>
+            <span id="regex-flags-display" class="text-indigo-400 font-mono-code text-sm font-semibold select-none">g</span>
+          </div>
+
+          <!-- Flag Toggles -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-flag="g" type="button" class="regex-flag-btn px-2.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors bg-indigo-600/20 border-indigo-500/50 text-indigo-300" title="Global (toutes les occurrences)">g</button>
+            <button data-flag="i" type="button" class="regex-flag-btn px-2.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200" title="Insensible à la casse">i</button>
+            <button data-flag="m" type="button" class="regex-flag-btn px-2.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200" title="Multiligne (^ et $ par ligne)">m</button>
+            <button data-flag="s" type="button" class="regex-flag-btn px-2.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200" title="DotAll (. capture les retours à la ligne)">s</button>
+          </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-400 mr-1">Modèles :</span>
+          <button type="button" data-preset="email" class="regex-preset px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Email</button>
+          <button type="button" data-preset="url" class="regex-preset px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">URL</button>
+          <button type="button" data-preset="date" class="regex-preset px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Date ISO</button>
+          <button type="button" data-preset="ipv4" class="regex-preset px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">IPv4</button>
+          <button type="button" data-preset="hex" class="regex-preset px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Couleur Hex</button>
+        </div>
+
+        <!-- Guided Regex Challenges -->
+        <div class="pt-2 border-t border-slate-800/80 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-amber-300 font-medium mr-1">Défis guidés :</span>
+              <button type="button" data-regex-chal="0" class="regex-chal-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">1. Prix FCFA</button>
+              <button type="button" data-regex-chal="1" class="regex-chal-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">2. Hashtags</button>
+              <button type="button" data-regex-chal="2" class="regex-chal-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">3. « dev / devs »</button>
+              <button type="button" data-regex-chal="3" class="regex-chal-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">4. Numéro +221</button>
+            </div>
+            <div id="regex-chal-actions" class="hidden flex items-center gap-1.5">
+              <button id="btn-regex-chal-sol" type="button" class="px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 transition-colors">Voir la solution</button>
+              <button id="btn-regex-chal-check" type="button" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors">Vérifier ✓</button>
+            </div>
+          </div>
+          <div id="regex-chal-box" class="hidden px-3 py-2 rounded-lg bg-slate-950/70 border border-slate-800 text-xs flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span id="regex-chal-prompt" class="text-slate-200"></span>
+              <button id="btn-regex-chal-close" type="button" class="text-slate-500 hover:text-slate-300 text-xs">Fermer ×</button>
+            </div>
+            <div id="regex-chal-feedback" class="hidden px-2.5 py-1 rounded border text-xs font-medium"></div>
+          </div>
+        </div>
+
+        <!-- Regex Error Banner -->
+        <div id="regex-error" class="hidden px-3 py-2 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs font-mono-code"></div>
+      </div>
+
+      <!-- Split: Test Text + Highlighted & Matches -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <!-- Left: Text Input & Highlight Preview (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Texte de test</span>
+              <span id="regex-match-summary" class="text-xs font-medium text-indigo-300">0 correspondance</span>
+            </div>
+            <textarea id="regex-text" rows="6" spellcheck="false" placeholder="Collez le texte à tester..." class="w-full bg-slate-950/60 p-3.5 text-xs sm:text-sm font-mono-code text-slate-200 placeholder-slate-600 focus:outline-none resize-y leading-relaxed"></textarea>
+          </div>
+
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden flex-1 min-h-[180px]">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Aperçu surligné</span>
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input id="regex-replace-toggle" type="checkbox" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
+                Mode remplacement
+              </label>
+            </div>
+            <div id="regex-replace-bar" class="hidden px-3.5 py-2 border-b border-slate-800 bg-slate-950/50 flex items-center gap-2">
+              <span class="text-xs text-slate-400 shrink-0">Remplacer par :</span>
+              <input id="regex-replace-input" type="text" spellcheck="false" placeholder="ex: [$1] ou texte..." class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2.5 py-1 text-xs font-mono-code text-slate-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div id="regex-preview" class="flex-1 p-3.5 overflow-auto font-mono-code text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words bg-slate-950/40"></div>
+          </div>
+        </div>
+
+        <!-- Right: Matches & Cheat Sheet (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden flex-1 min-h-[220px]">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Correspondances &amp; Groupes</span>
+            </div>
+            <div id="regex-matches-list" class="flex-1 p-3 overflow-auto flex flex-col gap-2 max-h-[340px]"></div>
+          </div>
+
+          <!-- Quick Reference -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Aide-mémoire (cliquer pour insérer)</div>
+            <div id="regex-cheatsheet" class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" data-token="\d+" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Un ou plusieurs chiffres">\d+</button>
+              <button type="button" data-token="\w+" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Mot alphanumérique">\w+</button>
+              <button type="button" data-token="\s+" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Espaces blancs">\s+</button>
+              <button type="button" data-token="([a-zA-Z0-9_-]+)" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Groupe capturant">(...)</button>
+              <button type="button" data-token="(?:)" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Groupe non capturant">(?:)</button>
+              <button type="button" data-token="\b" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Limite de mot">\b</button>
+              <button type="button" data-token="^" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Début de ligne">^</button>
+              <button type="button" data-token="$" class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-indigo-500/50 font-mono-code text-indigo-300" title="Fin de ligne">$</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: JS LAB ==================== -->
+    <section id="panel-jslab" class="hidden flex-1 flex flex-col gap-4">
+      <!-- Exercise Selector -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-slate-400 mr-1 font-medium">Exercices guidés :</span>
+            <button type="button" data-js-ex="map" class="jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition-colors">1. map()</button>
+            <button type="button" data-js-ex="filter" class="jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">2. filter()</button>
+            <button type="button" data-js-ex="reduce" class="jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">3. reduce()</button>
+            <button type="button" data-js-ex="destructuring" class="jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">4. Destructuration</button>
+            <button type="button" data-js-ex="async" class="jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">5. async / await</button>
+            <button type="button" data-js-ex="free" class="jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Console libre</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-jslab-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors">
+              Réinitialiser
+            </button>
+            <button id="btn-jslab-solution" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-medium transition-colors">
+              Voir la solution
+            </button>
+          </div>
+        </div>
+
+        <!-- Exercise Guide Card -->
+        <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800 flex flex-col gap-1">
+          <div id="jslab-ex-title" class="text-xs sm:text-sm font-semibold text-indigo-300"></div>
+          <p id="jslab-ex-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Solution Diff Highlight Card -->
+        <div id="jslab-diff-panel" class="hidden rounded-lg bg-slate-950/90 border border-emerald-500/30 overflow-hidden">
+          <div class="px-3 py-1.5 bg-emerald-950/30 border-b border-emerald-500/20 flex items-center justify-between text-xs">
+            <span class="font-semibold text-emerald-300">Ce qui a changé pour obtenir la solution (lignes vertes = ajoutées / modifiées)</span>
+            <button id="btn-jslab-diff-close" type="button" class="text-slate-400 hover:text-slate-200">Masquer ×</button>
+          </div>
+          <div id="jslab-diff-body" class="p-2.5 font-mono-code text-xs leading-relaxed overflow-x-auto flex flex-col gap-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Split Editor & Console -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
+        <!-- Code Editor -->
+        <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[360px]">
+          <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Code JavaScript</span>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-[11px] text-slate-500">Ctrl/Cmd + Entrée</span>
+              <button id="btn-jslab-run" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+                Exécuter ▶
+              </button>
+            </div>
+          </div>
+          <textarea id="jslab-code" spellcheck="false" placeholder="Écrivez votre code JavaScript ici..." class="flex-1 w-full bg-slate-950/60 p-3.5 text-xs sm:text-sm font-mono-code text-slate-100 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"></textarea>
+        </div>
+
+        <!-- Interactive Console -->
+        <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[360px]">
+          <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Console</span>
+              <span id="jslab-run-status" class="text-[11px] font-mono-code text-slate-400">Prêt</span>
+            </div>
+            <button id="btn-jslab-clear" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-colors">
+              Vider
+            </button>
+          </div>
+          <div id="jslab-console" class="flex-1 p-3.5 overflow-auto font-mono-code text-xs sm:text-sm leading-relaxed bg-slate-950/50 flex flex-col gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: JWT & BASE64 ==================== -->
+    <section id="panel-jwt" class="hidden flex-1 flex flex-col gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <!-- Left: JWT Decoder (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Décodeur &amp; Inspecteur JWT</span>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <button id="btn-jwt-valid" type="button" class="px-2.5 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-medium transition-colors">
+                  Exemple valide
+                </button>
+                <button id="btn-jwt-expired" type="button" class="px-2.5 py-1 rounded-md bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-medium transition-colors">
+                  Exemple expiré
+                </button>
+                <button id="btn-jwt-clear" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+                  Effacer
+                </button>
+              </div>
+            </div>
+
+            <textarea id="jwt-input" rows="4" spellcheck="false" placeholder="Collez votre token JWT ici (xxxxx.yyyyy.zzzzz)..." class="w-full bg-slate-950/70 border border-slate-700 focus:border-indigo-500 rounded-lg p-3 text-xs sm:text-sm font-mono-code text-slate-200 placeholder-slate-600 focus:outline-none resize-y break-all leading-relaxed"></textarea>
+
+            <!-- JWT Status Banner -->
+            <div id="jwt-status-bar" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-slate-900 border-slate-700 text-slate-400">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="jwt-status-dot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                <span id="jwt-status-text" class="font-medium truncate">En attente d'un token JWT...</span>
+              </div>
+              <span id="jwt-exp-detail" class="text-xs font-mono-code text-slate-400"></span>
+            </div>
+          </div>
+
+          <!-- Decoded Parts -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+            <!-- Header -->
+            <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
+              <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-rose-300">Header (Algorithme)</span>
+                <button id="btn-jwt-copy-header" type="button" class="text-[11px] text-slate-400 hover:text-slate-200 transition-colors">Copier</button>
+              </div>
+              <pre id="jwt-header-out" class="flex-1 p-3 overflow-auto font-mono-code text-xs leading-relaxed bg-slate-950/40 text-slate-300"></pre>
+            </div>
+
+            <!-- Payload -->
+            <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
+              <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Payload (Données)</span>
+                <button id="btn-jwt-copy-payload" type="button" class="text-[11px] text-slate-400 hover:text-slate-200 transition-colors">Copier</button>
+              </div>
+              <pre id="jwt-payload-out" class="flex-1 p-3 overflow-auto font-mono-code text-xs leading-relaxed bg-slate-950/40 text-slate-300"></pre>
+            </div>
+          </div>
+
+          <!-- Signature Info -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Signature</span>
+              <span class="text-[11px] text-slate-500">Vérifiée côté serveur avec votre clé secrète</span>
+            </div>
+            <div id="jwt-signature-out" class="font-mono-code text-xs text-slate-400 break-all bg-slate-950/50 rounded-lg p-2.5 border border-slate-800/80">—</div>
+          </div>
+        </div>
+
+        <!-- Right: Base64 Encoder/Decoder (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
+          <div class="px-3.5 py-2.5 border-b border-slate-800 bg-slate-900 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Encodeur / Décodeur Base64</span>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer" title="Format utilisé par les tokens JWT (- et _ sans =)">
+              <input id="b64-urlsafe" type="checkbox" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
+              Base64URL (JWT)
+            </label>
+          </div>
+
+          <div class="p-3.5 flex-1 flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400 font-medium">Texte clair (UTF-8)</span>
+                <button id="btn-b64-sample" type="button" class="text-indigo-400 hover:text-indigo-300 transition-colors">Charger exemple</button>
+              </div>
+              <textarea id="b64-plain" rows="5" spellcheck="false" placeholder="Tapez ou collez votre texte ici..." class="w-full bg-slate-950/70 border border-slate-700 focus:border-indigo-500 rounded-lg p-3 text-xs sm:text-sm font-mono-code text-slate-200 placeholder-slate-600 focus:outline-none resize-y leading-relaxed"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-b64-encode" type="button" class="flex-1 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
+                Encoder ↓
+              </button>
+              <button id="btn-b64-decode" type="button" class="flex-1 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition-colors">
+                Décoder ↑
+              </button>
+              <button id="btn-b64-clear" type="button" class="px-3 py-2 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-300 text-xs transition-colors">
+                Effacer
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-1.5 flex-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400 font-medium">Chaîne Base64</span>
+                <button id="btn-b64-copy" type="button" class="text-emerald-400 hover:text-emerald-300 transition-colors">Copier Base64</button>
+              </div>
+              <textarea id="b64-encoded" rows="5" spellcheck="false" placeholder="Résultat Base64..." class="flex-1 w-full bg-slate-950/70 border border-slate-700 focus:border-indigo-500 rounded-lg p-3 text-xs sm:text-sm font-mono-code text-emerald-300 placeholder-slate-600 focus:outline-none resize-y break-all leading-relaxed"></textarea>
+            </div>
+
+            <div id="b64-error" class="hidden px-3 py-2 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs font-mono-code"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 5: REACT HOOKS ==================== -->
+    <section id="panel-react" class="hidden flex-1 flex flex-col gap-4">
+      <!-- Top Controls: Dependency Mode & Mount Toggle -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-400 font-medium">Dépendances de <code class="text-indigo-300 font-mono-code">useEffect</code> :</span>
+          <button type="button" data-dep-mode="empty" class="react-dep-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-mono-code font-medium transition-colors">[] (montage)</button>
+          <button type="button" data-dep-mode="userId" class="react-dep-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-code font-medium transition-colors">[userId]</button>
+          <button type="button" data-dep-mode="none" class="react-dep-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-code font-medium transition-colors">aucun tableau</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-react-mount" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-medium transition-colors">
+            Démonter le composant
+          </button>
+          <button id="btn-react-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <!-- Left: Interactive Component + Live Code (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <!-- Simulated Component UI -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span id="react-mount-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Composant simulé : &lt;ProfilUtilisateur /&gt;</span>
+              </div>
+              <span id="react-render-badge" class="px-2 py-0.5 rounded bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 text-xs font-mono-code">Render #1</span>
+            </div>
+
+            <div id="react-unmounted-msg" class="hidden p-4 rounded-lg bg-slate-950/70 border border-slate-800 text-center text-xs sm:text-sm text-slate-400">
+              Le composant est démonté. Cliquez sur <strong class="text-emerald-300">Monter le composant</strong> pour déclencher le montage initial et <code class="text-indigo-300">useEffect</code>.
+            </div>
+
+            <div id="react-component-body" class="flex flex-col gap-4">
+              <!-- State 1: compteur -->
+              <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-400 font-mono-code">const [compteur, setCompteur] = useState(0)</span>
+                  <span id="react-count-val" class="text-base font-bold font-mono-code text-amber-300">0</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btn-react-inc1" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono-code transition-colors">
+                    setCompteur(compteur + 1)
+                  </button>
+                  <button id="btn-react-inc3-stale" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-mono-code transition-colors" title="Appelle 3 fois setCompteur(compteur + 1) avec la même valeur figée">
+                    +3 (piège snapshot)
+                  </button>
+                  <button id="btn-react-inc3-fn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-mono-code transition-colors" title="Appelle 3 fois setCompteur(c => c + 1)">
+                    +3 (callback c =&gt; c + 1)
+                  </button>
+                </div>
+              </div>
+
+              <!-- State 2: userId -->
+              <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs text-slate-400 font-mono-code">const [userId, setUserId] = useState(1)</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Changez d'utilisateur pour observer la réaction de <code class="text-indigo-300">useEffect</code>.</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-uid="1" class="react-uid-btn px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-mono-code">User #1</button>
+                  <button type="button" data-uid="2" class="react-uid-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono-code">User #2</button>
+                  <button type="button" data-uid="3" class="react-uid-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono-code">User #3</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic React Code Preview -->
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden flex-1">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Code React équivalent</span>
+              <span id="react-dep-note" class="text-[11px] text-indigo-300"></span>
+            </div>
+            <pre id="react-code-preview" class="flex-1 p-3.5 overflow-auto font-mono-code text-xs leading-relaxed text-slate-200 bg-slate-950/50"></pre>
+          </div>
+        </div>
+
+        <!-- Right: Lifecycle Timeline Log (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[380px]">
+          <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Journal du cycle de vie React</span>
+            <button id="btn-react-clear-log" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-colors">
+              Vider
+            </button>
+          </div>
+          <div id="react-log" class="flex-1 p-3 overflow-auto flex flex-col gap-2 max-h-[540px] bg-slate-950/40"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 6: API & HTTP ==================== -->
+    <section id="panel-http" class="hidden flex-1 flex flex-col gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <!-- Left: Request Builder & Code Generator (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Constructeur de requête API</span>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <button type="button" data-http-preset="get" class="http-preset-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">GET liste</button>
+                <button type="button" data-http-preset="post" class="http-preset-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">POST + JWT</button>
+                <button type="button" data-http-preset="delete" class="http-preset-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">DELETE</button>
+              </div>
+            </div>
+
+            <!-- Method & URL -->
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="http-method" aria-label="Méthode HTTP" class="bg-slate-950 border border-slate-700 text-indigo-300 font-mono-code font-semibold text-xs sm:text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="PATCH">PATCH</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <input id="http-url" type="text" spellcheck="false" placeholder="https://api.exemple.com/v1/users" class="flex-1 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-2 text-xs sm:text-sm font-mono-code text-slate-100 focus:outline-none min-w-0" />
+            </div>
+
+            <!-- Bearer Token -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-950/50 border border-slate-800 rounded-lg p-2.5">
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer shrink-0">
+                <input id="http-use-auth" type="checkbox" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-indigo-500" />
+                Header Authorization (Bearer)
+              </label>
+              <input id="http-token" type="text" spellcheck="false" placeholder="mon_token_jwt..." class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2.5 py-1 text-xs font-mono-code text-slate-200 focus:outline-none focus:border-indigo-500 min-w-0" />
+            </div>
+
+            <!-- Body JSON -->
+            <div id="http-body-wrap" class="hidden flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400 font-medium">Corps de la requête (JSON)</span>
+                <span id="http-body-status" class="text-[11px] font-mono-code text-emerald-400">JSON valide</span>
+              </div>
+              <textarea id="http-body" rows="4" spellcheck="false" class="w-full bg-slate-950/70 border border-slate-700 focus:border-indigo-500 rounded-lg p-2.5 text-xs font-mono-code text-slate-200 focus:outline-none resize-y leading-relaxed"></textarea>
+            </div>
+          </div>
+
+          <!-- Generated Code Output -->
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden flex-1 min-h-[260px]">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                <button type="button" data-http-target="axios" class="http-target-btn px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-100 transition-colors">Axios</button>
+                <button type="button" data-http-target="fetch" class="http-target-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors">Fetch</button>
+                <button type="button" data-http-target="express" class="http-target-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors">Route Express</button>
+              </div>
+              <button id="btn-http-copy" type="button" class="px-2.5 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-medium transition-colors">
+                Copier le code
+              </button>
+            </div>
+            <pre id="http-code-output" class="flex-1 p-3.5 overflow-auto font-mono-code text-xs leading-relaxed text-slate-200 bg-slate-950/50"></pre>
+          </div>
+        </div>
+
+        <!-- Right: HTTP Status Codes Reference (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[380px]">
+          <div class="px-3.5 py-2.5 border-b border-slate-800 bg-slate-900 flex flex-col gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Guide rapide des codes HTTP</span>
+            <input id="http-status-search" type="text" placeholder="Filtrer (ex: 401, token, serveur, introuvable)..." class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none" />
+          </div>
+          <div id="http-status-list" class="flex-1 p-3 overflow-auto flex flex-col gap-2 max-h-[540px] bg-slate-950/40"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 7: DOCKER ==================== -->
+    <section id="panel-docker" class="hidden flex-1 flex flex-col gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <!-- Left: Dockerfile Configurator & Output (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Générateur de Dockerfile</span>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" data-docker-stack="express" class="docker-stack-btn px-2.5 py-1 rounded-md bg-indigo-600 text-white font-medium transition-colors">Node / Express</button>
+                <button type="button" data-docker-stack="nextjs" class="docker-stack-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Next.js</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="flex flex-col gap-1 text-xs">
+                <span class="text-slate-400">Version Node</span>
+                <select id="docker-node" class="bg-slate-950 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 font-mono-code focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="20-alpine">node:20-alpine (léger)</option>
+                  <option value="22-alpine">node:22-alpine (récent)</option>
+                  <option value="20-slim">node:20-slim (Debian)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1 text-xs">
+                <span class="text-slate-400">Package Manager</span>
+                <select id="docker-pm" class="bg-slate-950 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 font-mono-code focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="npm">npm</option>
+                  <option value="pnpm">pnpm</option>
+                  <option value="yarn">yarn</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1 text-xs">
+                <span class="text-slate-400">Port exposé</span>
+                <input id="docker-port" type="number" value="3000" min="1" max="65535" class="bg-slate-950 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 font-mono-code focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Dockerfile Code -->
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dockerfile généré</span>
+              <button id="btn-docker-copy" type="button" class="px-2.5 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-medium transition-colors">
+                Copier Dockerfile
+              </button>
+            </div>
+            <pre id="docker-output" class="p-3.5 overflow-auto font-mono-code text-xs leading-relaxed text-indigo-200 bg-slate-950/50 max-h-[260px]"></pre>
+          </div>
+
+          <!-- Line-by-line Explanation -->
+          <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden flex-1">
+            <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Explication de chaque instruction</span>
+            </div>
+            <div id="docker-explain-list" class="p-3 flex flex-col gap-2 overflow-auto max-h-[260px] bg-slate-950/40"></div>
+          </div>
+        </div>
+
+        <!-- Right: Essential Docker Commands (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[380px]">
+          <div class="px-3.5 py-2.5 border-b border-slate-800 bg-slate-900">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Commandes Docker essentielles</span>
+            <p class="text-[11px] text-slate-400 mt-0.5">Cliquez sur « Copier » pour lancer dans votre terminal.</p>
+          </div>
+          <div id="docker-commands-list" class="flex-1 p-3 overflow-auto flex flex-col gap-2.5 bg-slate-950/40"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 8: HTML / CSS / JS (L1) ==================== -->
+    <section id="panel-web" class="hidden flex-1 flex flex-col gap-4">
+      <!-- Track & Progress Header -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Track Tabs -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" data-web-track="html" class="web-track-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition-colors">HTML (0/6)</button>
+            <button type="button" data-web-track="css" class="web-track-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">CSS (0/6)</button>
+            <button type="button" data-web-track="js" class="web-track-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">JavaScript (0/6)</button>
+            <button type="button" data-web-track="free" class="web-track-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Mode libre</button>
+          </div>
+
+          <!-- Global Progress + Tailwind Toggle -->
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer bg-slate-950/70 border border-slate-700 px-2.5 py-1 rounded-lg" title="Active Tailwind CSS dans l'aperçu (classes utilitaires)">
+              <input id="web-tailwind-toggle" type="checkbox" class="rounded border-slate-700 bg-slate-950 text-sky-500 focus:ring-sky-500" />
+              <span class="text-sky-300 font-medium">Tailwind CSS</span>
+            </label>
+            <span id="web-global-progress" class="font-mono-code text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1 rounded-lg">0 / 18 validés</span>
+          </div>
+        </div>
+
+        <!-- Level Pills (hidden in free mode) -->
+        <div id="web-levels-bar" class="flex flex-wrap items-center justify-between gap-2">
+          <div id="web-level-pills" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+          <div class="flex items-center gap-2">
+            <button id="btn-web-reset" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors">
+              Réinitialiser
+            </button>
+            <button id="btn-web-solution" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-medium transition-colors">
+              Voir la solution
+            </button>
+            <button id="btn-web-check" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+              Vérifier ma réponse ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- Exercise Guide & Feedback -->
+        <div class="p-3 rounded-lg bg-slate-950/70 border border-slate-800 flex flex-col gap-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="web-ex-title" class="text-xs sm:text-sm font-semibold text-indigo-300"></div>
+            <button id="btn-web-reset-all" type="button" class="text-[11px] text-slate-500 hover:text-rose-300 transition-colors">Réinitialiser toute la progression</button>
+          </div>
+          <p id="web-ex-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          <div id="web-check-feedback" class="hidden mt-1 px-3 py-1.5 rounded-md text-xs font-medium border"></div>
+        </div>
+      </div>
+
+      <!-- Split Editor & Live Browser Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
+        <!-- Left: HTML / CSS / JS Editor -->
+        <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[380px]">
+          <div class="px-3.5 py-1.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+              <button type="button" data-web-lang="html" class="web-lang-btn px-2.5 py-1 text-xs font-mono-code font-medium rounded-md bg-slate-800 text-orange-300 transition-colors">HTML</button>
+              <button type="button" data-web-lang="css" class="web-lang-btn px-2.5 py-1 text-xs font-mono-code font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors">CSS</button>
+              <button type="button" data-web-lang="js" class="web-lang-btn px-2.5 py-1 text-xs font-mono-code font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors">JS</button>
+            </div>
+            <button id="btn-web-run" type="button" class="px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors">
+              Actualiser ▶
+            </button>
+          </div>
+          <textarea id="web-editor" spellcheck="false" placeholder="Écrivez votre code ici..." class="flex-1 w-full bg-slate-950/60 p-3.5 text-xs sm:text-sm font-mono-code text-slate-100 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"></textarea>
+        </div>
+
+        <!-- Right: Live Browser Iframe + Mini Console -->
+        <div class="flex flex-col bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden min-h-[380px]">
+          <div class="px-3.5 py-2 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Aperçu navigateur (en direct)</span>
+            <span id="web-tw-badge" class="hidden text-[11px] text-sky-300 font-mono-code">Tailwind actif</span>
+          </div>
+          <iframe id="web-preview" title="Aperçu HTML CSS JS" sandbox="allow-scripts" class="flex-1 w-full bg-white min-h-[260px]"></iframe>
+          <div id="web-mini-console" class="border-t border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-code text-xs text-slate-300 max-h-[110px] overflow-auto">
+            <span class="text-slate-500">Console JS : prête</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-900/60 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left text-xs text-slate-400">
+      <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-2">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="28,12 37,12 19,32 37,52 28,52 9,32" fill="#F59E0B"></polygon>
+            <path d="M55,12 A20,20 0 1,0 55,52 L55,42 A10,10 0 1,1 55,22 Z" fill="#6366F1"></path>
+          </svg>
+          <span class="font-medium text-slate-300">KitCodeur</span>
+        </div>
+        <span class="hidden sm:inline text-slate-600">•</span>
+        <span class="text-[11px] sm:text-xs">Boîte à outils développeur &amp; ateliers pratiques</span>
+      </div>
+      <div class="text-[11px] sm:text-xs text-slate-500">
+        <span>© 2026 KitCodeur</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-xs sm:text-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Toast & Clipboard ----------
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      function copyText(text, label) {
+        if (!text) {
+          showToast('Rien à copier');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(label || 'Copié dans le presse-papiers'),
+            () => fallbackCopy(text, label)
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || 'Copié dans le presse-papiers');
+        } catch (e) {
+          showToast('Impossible de copier automatiquement');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ---------- Mode Tabs ----------
+      const tabJson = document.getElementById('tab-json');
+      const tabRegex = document.getElementById('tab-regex');
+      const tabJslab = document.getElementById('tab-jslab');
+      const tabJwt = document.getElementById('tab-jwt');
+      const tabReact = document.getElementById('tab-react');
+      const tabHttp = document.getElementById('tab-http');
+      const tabDocker = document.getElementById('tab-docker');
+      const tabWeb = document.getElementById('tab-web');
+      const panelJson = document.getElementById('panel-json');
+      const panelRegex = document.getElementById('panel-regex');
+      const panelJslab = document.getElementById('panel-jslab');
+      const panelJwt = document.getElementById('panel-jwt');
+      const panelReact = document.getElementById('panel-react');
+      const panelHttp = document.getElementById('panel-http');
+      const panelDocker = document.getElementById('panel-docker');
+      const panelWeb = document.getElementById('panel-web');
+
+      const btnMobileMenu = document.getElementById('btn-mobile-menu');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileActiveLabel = document.getElementById('mobile-active-label');
+      const TAB_LABELS = {
+        web: 'HTML / CSS',
+        jslab: 'JS Lab',
+        json: 'JSON',
+        regex: 'Regex',
+        react: 'React Hooks',
+        http: 'API & HTTP',
+        jwt: 'JWT & Base64',
+        docker: 'Docker'
+      };
+
+      function switchMainTab(mode) {
+        const activeCls = 'px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors bg-indigo-600 text-white shadow-sm whitespace-nowrap';
+        const idleCls = 'px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-md transition-colors text-slate-400 hover:text-slate-200 whitespace-nowrap';
+        panelJson.classList.toggle('hidden', mode !== 'json');
+        panelRegex.classList.toggle('hidden', mode !== 'regex');
+        panelJslab.classList.toggle('hidden', mode !== 'jslab');
+        panelJwt.classList.toggle('hidden', mode !== 'jwt');
+        panelReact.classList.toggle('hidden', mode !== 'react');
+        panelHttp.classList.toggle('hidden', mode !== 'http');
+        panelDocker.classList.toggle('hidden', mode !== 'docker');
+        panelWeb.classList.toggle('hidden', mode !== 'web');
+        tabJson.className = mode === 'json' ? activeCls : idleCls;
+        tabRegex.className = mode === 'regex' ? activeCls : idleCls;
+        tabJslab.className = mode === 'jslab' ? activeCls : idleCls;
+        tabJwt.className = mode === 'jwt' ? activeCls : idleCls;
+        tabReact.className = mode === 'react' ? activeCls : idleCls;
+        tabHttp.className = mode === 'http' ? activeCls : idleCls;
+        tabDocker.className = mode === 'docker' ? activeCls : idleCls;
+        tabWeb.className = mode === 'web' ? activeCls : idleCls;
+
+        if (mobileActiveLabel && TAB_LABELS[mode]) {
+          mobileActiveLabel.textContent = TAB_LABELS[mode];
+        }
+        document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-mobile-tab') === mode;
+          btn.className = isCurrent
+            ? 'mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-indigo-600 text-white transition-colors'
+            : 'mobile-tab-btn px-3 py-2 rounded-lg text-xs font-medium text-left bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition-colors';
+        });
+        if (mobileNavDrawer) {
+          mobileNavDrawer.classList.add('hidden');
+          if (btnMobileMenu) btnMobileMenu.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      btnMobileMenu.addEventListener('click', () => {
+        const isHidden = mobileNavDrawer.classList.toggle('hidden');
+        btnMobileMenu.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchMainTab(btn.getAttribute('data-mobile-tab')));
+      });
+
+      tabJson.addEventListener('click', () => switchMainTab('json'));
+      tabRegex.addEventListener('click', () => switchMainTab('regex'));
+      tabJslab.addEventListener('click', () => switchMainTab('jslab'));
+      tabJwt.addEventListener('click', () => switchMainTab('jwt'));
+      tabReact.addEventListener('click', () => switchMainTab('react'));
+      tabHttp.addEventListener('click', () => switchMainTab('http'));
+      tabDocker.addEventListener('click', () => switchMainTab('docker'));
+      tabWeb.addEventListener('click', () => switchMainTab('web'));
+
+      // ==================== JSON MODULE ====================
+      const SAMPLE_JSON = {
+        projet: "KitCodeur API",
+        version: "2.4.0",
+        actif: true,
+        latenceMs: 42,
+        deploiement: null,
+        environnement: {
+          region: "eu-west-1",
+          replicas: 3,
+          tls: true
+        },
+        endpoints: [
+          { methode: "GET", chemin: "/api/v2/users", auth: true },
+          { methode: "POST", chemin: "/api/v2/webhooks", auth: true }
+        ]
+      };
+
+      const jsonInput = document.getElementById('json-input');
+      const jsonIndent = document.getElementById('json-indent');
+      const jsonStatusBar = document.getElementById('json-status-bar');
+      const jsonStatusDot = document.getElementById('json-status-dot');
+      const jsonStatusText = document.getElementById('json-status-text');
+      const jsonStats = document.getElementById('json-stats');
+      const jsonLineCount = document.getElementById('json-line-count');
+      const jsonOutputFormatted = document.getElementById('json-output-formatted');
+      const jsonOutputTree = document.getElementById('json-output-tree');
+      const viewFormattedBtn = document.getElementById('view-formatted');
+      const viewTreeBtn = document.getElementById('view-tree');
+      const jsonPathBadge = document.getElementById('json-path-badge');
+
+      let lastParsedJson = null;
+      let lastFormattedText = '';
+      let currentJsonView = 'formatted';
+
+      function getIndentValue() {
+        const val = jsonIndent.value;
+        if (val === 'tab') return '\t';
+        return Number(val) || 2;
+      }
+
+      function countKeys(obj) {
+        if (obj === null || typeof obj !== 'object') return 0;
+        if (Array.isArray(obj)) {
+          return obj.reduce((acc, item) => acc + countKeys(item), 0);
+        }
+        return Object.keys(obj).reduce((acc, k) => acc + 1 + countKeys(obj[k]), 0);
+      }
+
+      function sortKeysDeep(obj) {
+        if (Array.isArray(obj)) return obj.map(sortKeysDeep);
+        if (obj !== null && typeof obj === 'object') {
+          const sorted = {};
+          Object.keys(obj).sort((a, b) => a.localeCompare(b)).forEach((k) => {
+            sorted[k] = sortKeysDeep(obj[k]);
+          });
+          return sorted;
+        }
+        return obj;
+      }
+
+      function highlightJson(jsonStr) {
+        const escaped = escapeHtml(jsonStr);
+        return escaped.replace(
+          /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+          (match) => {
+            let cls = 'json-number';
+            if (/^"/.test(match)) {
+              cls = /:$/.test(match) ? 'json-key' : 'json-string';
+            } else if (/true|false/.test(match)) {
+              cls = 'json-boolean';
+            } else if (/null/.test(match)) {
+              cls = 'json-null';
+            }
+            return '<span class="' + cls + '">' + match + '</span>';
+          }
+        );
+      }
+
+      function buildTreeNode(key, value, path) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'pl-3 border-l border-slate-800/80 my-0.5';
+
+        const isObj = value !== null && typeof value === 'object';
+        const isArr = Array.isArray(value);
+
+        const row = document.createElement('div');
+        row.className = 'flex items-baseline gap-1.5 hover:bg-slate-800/40 rounded px-1 py-0.5 cursor-pointer';
+        row.title = 'Cliquer pour copier : ' + path;
+
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.tree-toggle')) return;
+          jsonPathBadge.textContent = path;
+          copyText(path, 'JSONPath copié : ' + path);
+        });
+
+        if (isObj) {
+          const entries = isArr ? value.map((v, i) => [i, v]) : Object.entries(value);
+          const toggle = document.createElement('span');
+          toggle.className = 'tree-toggle text-slate-400 hover:text-indigo-400 w-3 inline-block text-center';
+          toggle.textContent = '▾';
+
+          const keySpan = document.createElement('span');
+          if (key !== null) {
+            keySpan.className = 'json-key';
+            keySpan.textContent = typeof key === 'number' ? '[' + key + ']:' : '"' + key + '":';
+          }
+
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'text-slate-500 text-xs';
+          metaSpan.textContent = isArr ? 'Array[' + entries.length + ']' : 'Object{' + entries.length + '}';
+
+          row.appendChild(toggle);
+          if (key !== null) row.appendChild(keySpan);
+          row.appendChild(metaSpan);
+          wrapper.appendChild(row);
+
+          const childrenContainer = document.createElement('div');
+          entries.forEach(([k, v]) => {
+            const childPath = isArr ? path + '[' + k + ']' : path + '.' + k;
+            childrenContainer.appendChild(buildTreeNode(k, v, childPath));
+          });
+          wrapper.appendChild(childrenContainer);
+
+          toggle.addEventListener('click', () => {
+            const collapsed = childrenContainer.classList.toggle('hidden');
+            toggle.textContent = collapsed ? '▸' : '▾';
+          });
+        } else {
+          const spacer = document.createElement('span');
+          spacer.className = 'w-3 inline-block';
+          row.appendChild(spacer);
+
+          if (key !== null) {
+            const keySpan = document.createElement('span');
+            keySpan.className = 'json-key';
+            keySpan.textContent = typeof key === 'number' ? '[' + key + ']:' : '"' + key + '":';
+            row.appendChild(keySpan);
+          }
+
+          const valSpan = document.createElement('span');
+          if (typeof value === 'string') {
+            valSpan.className = 'json-string';
+            valSpan.textContent = '"' + value + '"';
+          } else if (typeof value === 'number') {
+            valSpan.className = 'json-number';
+            valSpan.textContent = String(value);
+          } else if (typeof value === 'boolean') {
+            valSpan.className = 'json-boolean';
+            valSpan.textContent = String(value);
+          } else {
+            valSpan.className = 'json-null';
+            valSpan.textContent = 'null';
+          }
+          row.appendChild(valSpan);
+          wrapper.appendChild(row);
+        }
+
+        return wrapper;
+      }
+
+      function validateAndRenderJson() {
+        const raw = jsonInput.value;
+        const lines = raw ? raw.split('\n').length : 0;
+        jsonLineCount.textContent = lines + (lines > 1 ? ' lignes' : ' ligne');
+
+        const bytes = new Blob([raw]).size;
+        const sizeLabel = bytes >= 1024 ? (bytes / 1024).toFixed(1) + ' Ko' : bytes + ' octets';
+
+        if (!raw.trim()) {
+          lastParsedJson = null;
+          lastFormattedText = '';
+          jsonStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm bg-slate-900 border-slate-700 text-slate-400';
+          jsonStatusDot.className = 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
+          jsonStatusText.textContent = 'En attente de JSON...';
+          jsonStats.innerHTML = '<span>0 clés</span><span>•</span><span>' + sizeLabel + '</span>';
+          jsonOutputFormatted.innerHTML = '<span class="text-slate-600">L\'aperçu apparaîtra ici.</span>';
+          jsonOutputTree.innerHTML = '';
+          return;
+        }
+
+        try {
+          const parsed = JSON.parse(raw);
+          lastParsedJson = parsed;
+          const formatted = JSON.stringify(parsed, null, getIndentValue());
+          lastFormattedText = formatted;
+
+          const keys = countKeys(parsed);
+          jsonStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm bg-emerald-950/30 border-emerald-500/30 text-emerald-300';
+          jsonStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          jsonStatusText.textContent = 'JSON valide';
+          jsonStats.innerHTML = '<span>' + keys + (keys > 1 ? ' clés' : ' clé') + '</span><span>•</span><span>' + sizeLabel + '</span>';
+
+          jsonOutputFormatted.innerHTML = highlightJson(formatted);
+          jsonOutputTree.innerHTML = '';
+          jsonOutputTree.appendChild(buildTreeNode(null, parsed, '$'));
+        } catch (err) {
+          lastParsedJson = null;
+          lastFormattedText = '';
+          jsonStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm bg-rose-950/40 border-rose-500/40 text-rose-300';
+          jsonStatusDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+          jsonStatusText.textContent = 'Erreur de syntaxe : ' + err.message;
+          jsonStats.innerHTML = '<span>Invalide</span><span>•</span><span>' + sizeLabel + '</span>';
+          jsonOutputFormatted.innerHTML = '<span class="text-rose-400">' + escapeHtml(err.message) + '</span>';
+          jsonOutputTree.innerHTML = '<span class="text-rose-400">Impossible de construire l\'arborescence (JSON invalide).</span>';
+        }
+      }
+
+      jsonInput.addEventListener('input', validateAndRenderJson);
+      jsonIndent.addEventListener('change', validateAndRenderJson);
+
+      document.getElementById('btn-json-format').addEventListener('click', () => {
+        if (lastParsedJson === null) {
+          showToast('Corrigez le JSON avant de formater');
+          return;
+        }
+        jsonInput.value = JSON.stringify(lastParsedJson, null, getIndentValue());
+        validateAndRenderJson();
+        showToast('JSON formaté');
+      });
+
+      document.getElementById('btn-json-minify').addEventListener('click', () => {
+        if (lastParsedJson === null) {
+          showToast('Corrigez le JSON avant de minifier');
+          return;
+        }
+        const minified = JSON.stringify(lastParsedJson);
+        jsonInput.value = minified;
+        lastFormattedText = minified;
+        validateAndRenderJson();
+        jsonOutputFormatted.innerHTML = highlightJson(minified);
+        showToast('JSON minifié');
+      });
+
+      document.getElementById('btn-json-sort').addEventListener('click', () => {
+        if (lastParsedJson === null) {
+          showToast('Corrigez le JSON avant de trier');
+          return;
+        }
+        const sorted = sortKeysDeep(lastParsedJson);
+        jsonInput.value = JSON.stringify(sorted, null, getIndentValue());
+        validateAndRenderJson();
+        showToast('Clés triées par ordre alphabétique');
+      });
+
+      document.getElementById('btn-json-sample').addEventListener('click', () => {
+        jsonInput.value = JSON.stringify(SAMPLE_JSON, null, getIndentValue());
+        validateAndRenderJson();
+      });
+
+      document.getElementById('btn-json-clear').addEventListener('click', () => {
+        jsonInput.value = '';
+        jsonPathBadge.textContent = '';
+        validateAndRenderJson();
+      });
+
+      document.getElementById('btn-json-copy').addEventListener('click', () => {
+        copyText(lastFormattedText || jsonInput.value, 'JSON copié');
+      });
+
+      function switchJsonView(view) {
+        currentJsonView = view;
+        if (view === 'formatted') {
+          jsonOutputFormatted.classList.remove('hidden');
+          jsonOutputTree.classList.add('hidden');
+          viewFormattedBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-100 transition-colors';
+          viewTreeBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors';
+        } else {
+          jsonOutputTree.classList.remove('hidden');
+          jsonOutputFormatted.classList.add('hidden');
+          viewTreeBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-100 transition-colors';
+          viewFormattedBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors';
+        }
+      }
+
+      viewFormattedBtn.addEventListener('click', () => switchJsonView('formatted'));
+      viewTreeBtn.addEventListener('click', () => switchJsonView('tree'));
+
+      // Init JSON with sample
+      jsonInput.value = JSON.stringify(SAMPLE_JSON, null, 2);
+      validateAndRenderJson();
+
+      // ==================== REGEX MODULE ====================
+      const regexPatternInput = document.getElementById('regex-pattern');
+      const regexFlagsDisplay = document.getElementById('regex-flags-display');
+      const regexErrorEl = document.getElementById('regex-error');
+      const regexTextInput = document.getElementById('regex-text');
+      const regexPreviewEl = document.getElementById('regex-preview');
+      const regexMatchesListEl = document.getElementById('regex-matches-list');
+      const regexMatchSummaryEl = document.getElementById('regex-match-summary');
+      const regexReplaceToggle = document.getElementById('regex-replace-toggle');
+      const regexReplaceBar = document.getElementById('regex-replace-bar');
+      const regexReplaceInput = document.getElementById('regex-replace-input');
+
+      const activeFlags = new Set(['g']);
+
+      const REGEX_PRESETS = {
+        email: {
+          pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})',
+          flags: ['g'],
+          text: 'Contacts équipe :\n- alice.martin@exemple.fr\n- dev-ops@cloud-infra.io\n- support_123@domaine.co.uk\nInvalide : @pasdenom.fr'
+        },
+        url: {
+          pattern: 'https?:\\/\\/([\\w.-]+)(?:\\:[0-9]+)?(\\/[^\\s]*)?',
+          flags: ['g'],
+          text: 'Endpoints :\nhttps://api.kitcodeur.io/v2/users?active=true\nhttp://localhost:8080/health\nftp://non-supporte.org'
+        },
+        date: {
+          pattern: '(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])',
+          flags: ['g'],
+          text: 'Logs de déploiement :\n2026-12-03T00:19:45Z — Build réussi\n2026-01-15 — Migration DB\n2026-13-40 — Date invalide'
+        },
+        ipv4: {
+          pattern: '\\b(?:(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\.){3}(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\b',
+          flags: ['g'],
+          text: 'Serveurs :\n192.168.1.10\n10.0.0.254\n999.10.0.1 (hors plage)'
+        },
+        hex: {
+          pattern: '#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})\\b',
+          flags: ['g'],
+          text: 'Palette thème :\nPrimaire : #6366f1\nSuccès : #10b981\nFond : #0b1120\nCourt : #fff'
+        }
+      };
+
+      function getFlagsString() {
+        return ['g', 'i', 'm', 's'].filter((f) => activeFlags.has(f)).join('');
+      }
+
+      function syncFlagButtons() {
+        document.querySelectorAll('.regex-flag-btn').forEach((btn) => {
+          const f = btn.getAttribute('data-flag');
+          if (activeFlags.has(f)) {
+            btn.className = 'regex-flag-btn px-2.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors bg-indigo-600/20 border-indigo-500/50 text-indigo-300';
+          } else {
+            btn.className = 'regex-flag-btn px-2.5 py-2 rounded-lg text-xs font-mono-code font-semibold border transition-colors bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200';
+          }
+        });
+        regexFlagsDisplay.textContent = getFlagsString() || '∅';
+      }
+
+      function evaluateRegex() {
+        const pattern = regexPatternInput.value;
+        const text = regexTextInput.value;
+        const flags = getFlagsString();
+
+        if (!pattern) {
+          regexErrorEl.classList.add('hidden');
+          regexMatchSummaryEl.textContent = '0 correspondance';
+          regexPreviewEl.textContent = text;
+          regexMatchesListEl.innerHTML = '<div class="text-xs text-slate-500">Saisissez une expression régulière pour analyser le texte.</div>';
+          return;
+        }
+
+        let regex;
+        try {
+          regex = new RegExp(pattern, flags);
+          regexErrorEl.classList.add('hidden');
+        } catch (err) {
+          regexErrorEl.textContent = 'Erreur Regex : ' + err.message;
+          regexErrorEl.classList.remove('hidden');
+          regexMatchSummaryEl.textContent = 'Invalide';
+          regexPreviewEl.textContent = text;
+          regexMatchesListEl.innerHTML = '';
+          return;
+        }
+
+        if (regexReplaceToggle.checked) {
+          const replacement = regexReplaceInput.value;
+          try {
+            const replaced = text.replace(regex, replacement);
+            regexPreviewEl.textContent = replaced;
+          } catch (e) {
+            regexPreviewEl.textContent = text;
+          }
+        }
+
+        const matches = [];
+        if (activeFlags.has('g')) {
+          let m;
+          let safety = 0;
+          while ((m = regex.exec(text)) !== null && safety < 500) {
+            matches.push({
+              value: m[0],
+              index: m.index,
+              end: m.index + m[0].length,
+              groups: m.slice(1)
+            });
+            if (m[0].length === 0) {
+              regex.lastIndex++;
+            }
+            safety++;
+          }
+        } else {
+          const m = regex.exec(text);
+          if (m) {
+            matches.push({
+              value: m[0],
+              index: m.index,
+              end: m.index + m[0].length,
+              groups: m.slice(1)
+            });
+          }
+        }
+
+        regexMatchSummaryEl.textContent = matches.length + (matches.length > 1 ? ' correspondances' : ' correspondance');
+
+        // Render highlighted preview if not in replace mode
+        if (!regexReplaceToggle.checked) {
+          if (matches.length === 0) {
+            regexPreviewEl.textContent = text;
+          } else {
+            let html = '';
+            let cursor = 0;
+            matches.forEach((m, idx) => {
+              if (m.index > cursor) {
+                html += escapeHtml(text.slice(cursor, m.index));
+              }
+              const cls = idx % 2 === 0 ? 'regex-match-0' : 'regex-match-1';
+              html += '<span class="' + cls + '" title="Match #' + (idx + 1) + ' (' + m.index + '–' + m.end + ')">' + escapeHtml(m.value || '∅') + '</span>';
+              cursor = m.end;
+            });
+            if (cursor < text.length) {
+              html += escapeHtml(text.slice(cursor));
+            }
+            regexPreviewEl.innerHTML = html;
+          }
+        }
+
+        // Render matches list
+        if (matches.length === 0) {
+          regexMatchesListEl.innerHTML = '<div class="text-xs text-slate-500">Aucune correspondance trouvée.</div>';
+        } else {
+          regexMatchesListEl.innerHTML = matches.map((m, idx) => {
+            const groupsHtml = m.groups.length
+              ? '<div class="mt-1.5 flex flex-wrap gap-1.5">' +
+                m.groups.map((g, gi) =>
+                  '<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-mono-code text-emerald-300">$' + (gi + 1) + ': ' + escapeHtml(g === undefined ? 'undefined' : g) + '</span>'
+                ).join('') +
+                '</div>'
+              : '';
+            return (
+              '<div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800">' +
+                '<div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">' +
+                  '<span class="font-semibold text-indigo-300">Match #' + (idx + 1) + '</span>' +
+                  '<span class="font-mono-code">index ' + m.index + '–' + m.end + '</span>' +
+                '</div>' +
+                '<div class="font-mono-code text-xs text-slate-100 break-all">' + escapeHtml(m.value) + '</div>' +
+                groupsHtml +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      document.querySelectorAll('.regex-flag-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const flag = btn.getAttribute('data-flag');
+          if (activeFlags.has(flag)) activeFlags.delete(flag);
+          else activeFlags.add(flag);
+          syncFlagButtons();
+          evaluateRegex();
+        });
+      });
+
+      document.querySelectorAll('.regex-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          const preset = REGEX_PRESETS[key];
+          if (!preset) return;
+          regexPatternInput.value = preset.pattern;
+          regexTextInput.value = preset.text;
+          activeFlags.clear();
+          preset.flags.forEach((f) => activeFlags.add(f));
+          syncFlagButtons();
+          evaluateRegex();
+        });
+      });
+
+      document.querySelectorAll('#regex-cheatsheet button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const token = btn.getAttribute('data-token');
+          const start = regexPatternInput.selectionStart || regexPatternInput.value.length;
+          const end = regexPatternInput.selectionEnd || regexPatternInput.value.length;
+          const val = regexPatternInput.value;
+          regexPatternInput.value = val.slice(0, start) + token + val.slice(end);
+          regexPatternInput.focus();
+          evaluateRegex();
+        });
+      });
+
+      regexPatternInput.addEventListener('input', evaluateRegex);
+      regexTextInput.addEventListener('input', evaluateRegex);
+      regexReplaceInput.addEventListener('input', evaluateRegex);
+      regexReplaceToggle.addEventListener('change', () => {
+        regexReplaceBar.classList.toggle('hidden', !regexReplaceToggle.checked);
+        evaluateRegex();
+      });
+
+      // Init Regex with Email preset
+      regexPatternInput.value = REGEX_PRESETS.email.pattern;
+      regexTextInput.value = REGEX_PRESETS.email.text;
+      syncFlagButtons();
+      evaluateRegex();
+
+      // Guided Regex Challenges
+      const regexChalBox = document.getElementById('regex-chal-box');
+      const regexChalActions = document.getElementById('regex-chal-actions');
+      const regexChalPrompt = document.getElementById('regex-chal-prompt');
+      const regexChalFeedback = document.getElementById('regex-chal-feedback');
+
+      const REGEX_CHALLENGES = [
+        {
+          prompt: 'Défi 1 : Capturez les 3 montants avec leur devise ("2500 FCFA", "3000 FCFA", "500 FCFA").',
+          text: 'Menu : Thiéboudienne 2500 FCFA, Yassa 3000 FCFA, Bissap 500 FCFA.',
+          flags: ['g'],
+          solution: '\\d+\\sFCFA',
+          expected: ['2500 FCFA', '3000 FCFA', '500 FCFA']
+        },
+        {
+          prompt: 'Défi 2 : Capturez les 4 hashtags (#DakarTech, #Python, #JavaScript, #Dev2026) sans les virgules ni le point.',
+          text: 'Super meetup #DakarTech ! On parle de #Python, #JavaScript et #Dev2026.',
+          flags: ['g'],
+          solution: '#\\w+',
+          expected: ['#DakarTech', '#Python', '#JavaScript', '#Dev2026']
+        },
+        {
+          prompt: 'Défi 3 : Capturez uniquement "dev" et "devs", sans couper le mot "développement".',
+          text: 'Ce dev travaille avec d\'autres devs sur un serveur de développement.',
+          flags: ['g'],
+          solution: '\\bdevs?\\b',
+          expected: ['dev', 'devs']
+        },
+        {
+          prompt: 'Défi 4 : Validez uniquement les 3 numéros sénégalais +221 corrects (activez le drapeau m).',
+          text: '+221 77 123 45 67\n+221789876543\n+221 70 555 12 34\n+221 72 123 45 67\n+221 77 123 45 678',
+          flags: ['g', 'm'],
+          solution: '^\\+221\\s?7[05678]\\s?\\d{3}\\s?\\d{2}\\s?\\d{2}$',
+          expected: ['+221 77 123 45 67', '+221789876543', '+221 70 555 12 34']
+        }
+      ];
+
+      let activeRegexChal = null;
+
+      function loadRegexChallenge(idx) {
+        activeRegexChal = idx;
+        const ch = REGEX_CHALLENGES[idx];
+        regexChalBox.classList.remove('hidden');
+        regexChalActions.classList.remove('hidden');
+        regexChalFeedback.classList.add('hidden');
+        regexChalPrompt.textContent = ch.prompt;
+        regexPatternInput.value = '';
+        regexTextInput.value = ch.text;
+        activeFlags.clear();
+        ch.flags.forEach((f) => activeFlags.add(f));
+        syncFlagButtons();
+        evaluateRegex();
+        document.querySelectorAll('.regex-chal-btn').forEach((b) => {
+          b.className = Number(b.getAttribute('data-regex-chal')) === idx
+            ? 'regex-chal-btn px-2.5 py-1 rounded-md bg-indigo-600 text-white font-medium transition-colors'
+            : 'regex-chal-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors';
+        });
+      }
+
+      document.querySelectorAll('.regex-chal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => loadRegexChallenge(Number(btn.getAttribute('data-regex-chal'))));
+      });
+
+      document.getElementById('btn-regex-chal-close').addEventListener('click', () => {
+        activeRegexChal = null;
+        regexChalBox.classList.add('hidden');
+        regexChalActions.classList.add('hidden');
+        document.querySelectorAll('.regex-chal-btn').forEach((b) => {
+          b.className = 'regex-chal-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors';
+        });
+      });
+
+      document.getElementById('btn-regex-chal-sol').addEventListener('click', () => {
+        if (activeRegexChal === null) return;
+        const ch = REGEX_CHALLENGES[activeRegexChal];
+        regexPatternInput.value = ch.solution;
+        activeFlags.clear();
+        ch.flags.forEach((f) => activeFlags.add(f));
+        syncFlagButtons();
+        evaluateRegex();
+      });
+
+      document.getElementById('btn-regex-chal-check').addEventListener('click', () => {
+        if (activeRegexChal === null) return;
+        const ch = REGEX_CHALLENGES[activeRegexChal];
+        regexChalFeedback.classList.remove('hidden');
+        try {
+          const re = new RegExp(regexPatternInput.value, getFlagsString());
+          const found = [];
+          if (activeFlags.has('g')) {
+            let m;
+            let guard = 0;
+            while ((m = re.exec(ch.text)) !== null && guard < 100) {
+              found.push(m[0]);
+              if (m[0].length === 0) re.lastIndex++;
+              guard++;
+            }
+          } else {
+            const m = re.exec(ch.text);
+            if (m) found.push(m[0]);
+          }
+          const ok = found.length === ch.expected.length && found.every((v, i) => v === ch.expected[i]);
+          if (ok) {
+            regexChalFeedback.className = 'px-2.5 py-1 rounded border text-xs font-medium bg-emerald-950/40 border-emerald-500/40 text-emerald-300';
+            regexChalFeedback.textContent = '✅ Bravo ! Toutes les correspondances attendues (' + ch.expected.length + ') sont exactes.';
+            showToast('Défi Regex validé !');
+          } else {
+            regexChalFeedback.className = 'px-2.5 py-1 rounded border text-xs font-medium bg-rose-950/40 border-rose-500/40 text-rose-300';
+            regexChalFeedback.textContent = '✖ Attendu : ' + ch.expected.length + ' correspondance(s) (' + ch.expected.join(', ') + '). Trouvé : ' + (found.length ? found.join(', ') : 'aucune') + '.';
+          }
+        } catch (err) {
+          regexChalFeedback.className = 'px-2.5 py-1 rounded border text-xs font-medium bg-rose-950/40 border-rose-500/40 text-rose-300';
+          regexChalFeedback.textContent = '✖ Regex invalide : ' + err.message;
+        }
+      });
+
+      // ==================== JS LAB MODULE ====================
+      const jslabCode = document.getElementById('jslab-code');
+      const jslabConsole = document.getElementById('jslab-console');
+      const jslabRunStatus = document.getElementById('jslab-run-status');
+      const jslabExTitle = document.getElementById('jslab-ex-title');
+      const jslabExDesc = document.getElementById('jslab-ex-desc');
+
+      const JSLAB_EXERCISES = {
+        map: {
+          title: '1. Transformer chaque élément avec map()',
+          desc: 'Très utilisé en React pour afficher des listes ! Complétez produits.map(...) pour créer un nouveau tableau contenant uniquement les noms en majuscules (ex: "CLAVIER").',
+          starter: `const produits = [
+  { nom: "clavier", prix: 25000 },
+  { nom: "souris", prix: 12000 },
+  { nom: "écran", prix: 120000 }
+];
+
+// À compléter : utilisez .map() pour extraire chaque nom en majuscules
+const noms = produits.map((p) => {
+  return p.nom;
+});
+
+console.log("Résultat :", noms);`,
+          solution: `const produits = [
+  { nom: "clavier", prix: 25000 },
+  { nom: "souris", prix: 12000 },
+  { nom: "écran", prix: 120000 }
+];
+
+const noms = produits.map((p) => p.nom.toUpperCase());
+
+console.log("Résultat :", noms);`
+        },
+        filter: {
+          title: '2. Sélectionner des éléments avec filter()',
+          desc: 'filter() renvoie un nouveau tableau avec uniquement les éléments qui valident une condition (true). Filtrez les commandes qui ont été payées (payee === true) et dont le montant dépasse 15000.',
+          starter: `const commandes = [
+  { id: 1, client: "Awa", montant: 35000, payee: true },
+  { id: 2, client: "Moussa", montant: 10000, payee: true },
+  { id: 3, client: "Fatou", montant: 42000, payee: false }
+];
+
+// À compléter : gardez uniquement les commandes payées > 15000
+const valides = commandes.filter((cmd) => {
+  return cmd.payee;
+});
+
+console.log("Commandes filtrées :", valides);`,
+          solution: `const commandes = [
+  { id: 1, client: "Awa", montant: 35000, payee: true },
+  { id: 2, client: "Moussa", montant: 10000, payee: true },
+  { id: 3, client: "Fatou", montant: 42000, payee: false }
+];
+
+const valides = commandes.filter((cmd) => cmd.payee && cmd.montant > 15000);
+
+console.log("Commandes filtrées :", valides);`
+        },
+        reduce: {
+          title: '3. Additionner ou résumer avec reduce()',
+          desc: 'reduce() parcourt un tableau pour tout résumer en une seule valeur (ici un total). Utilisez acc + item.prix * item.qte en partant de 0.',
+          starter: `const panier = [
+  { nom: "Câble USB-C", prix: 4500, qte: 2 },
+  { nom: "Hub HDMI", prix: 15000, qte: 1 },
+  { nom: "Tapis souris", prix: 3000, qte: 3 }
+];
+
+// À compléter : remplacez 0 par le calcul avec acc et item
+const total = panier.reduce((acc, item) => {
+  return acc;
+}, 0);
+
+console.log("Total panier :", total, "FCFA");`,
+          solution: `const panier = [
+  { nom: "Câble USB-C", prix: 4500, qte: 2 },
+  { nom: "Hub HDMI", prix: 15000, qte: 1 },
+  { nom: "Tapis souris", prix: 3000, qte: 3 }
+];
+
+const total = panier.reduce((acc, item) => acc + item.prix * item.qte, 0);
+
+console.log("Total panier :", total, "FCFA");`
+        },
+        destructuring: {
+          title: '4. Extraire proprement avec la destructuration',
+          desc: 'Indispensable en React (props, useState) et Express (req.body, req.params) ! Extrayez nom et ville de utilisateur, ainsi que le premier élément de roles.',
+          starter: `const utilisateur = {
+  id: 42,
+  nom: "Ousmane",
+  adresse: { ville: "Dakar", pays: "SN" },
+  roles: ["admin", "editeur"]
+};
+
+// À compléter avec la destructuration :
+const { nom } = utilisateur;
+const { ville } = utilisateur.adresse;
+const [premierRole] = utilisateur.roles;
+
+console.log(nom, "habite à", ville, "| Rôle :", premierRole);`,
+          solution: `const utilisateur = {
+  id: 42,
+  nom: "Ousmane",
+  adresse: { ville: "Dakar", pays: "SN" },
+  roles: ["admin", "editeur"]
+};
+
+const { nom, adresse: { ville }, roles: [premierRole] } = utilisateur;
+
+console.log(nom, "habite à", ville, "| Rôle :", premierRole);`
+        },
+        async: {
+          title: '5. Maîtriser async / await (comme avec Axios ou fetch)',
+          desc: 'Quand une fonction renvoie une Promesse (appel API), il faut attendre sa réponse avec await. Observez ce qui se passe sans await, puis ajoutez await devant simulerApi().',
+          starter: `function simulerApi(userId) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({ id: userId, statut: "connecté", role: "dev" });
+    }, 400);
+  });
+}
+
+console.log("1. Appel API lancé...");
+// Essayez d'ajouter "await" juste avant simulerApi(7) :
+const reponse = simulerApi(7);
+console.log("2. Réponse reçue :", reponse);`,
+          solution: `function simulerApi(userId) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({ id: userId, statut: "connecté", role: "dev" });
+    }, 400);
+  });
+}
+
+console.log("1. Appel API lancé...");
+const reponse = await simulerApi(7);
+console.log("2. Réponse reçue :", reponse);`
+        },
+        free: {
+          title: 'Console libre JavaScript',
+          desc: "Testez librement n'importe quel code JavaScript (tableaux, objets, fonctions, async/await). Utilisez console.log() pour afficher vos résultats.",
+          starter: `// Testez vos propres idées ici !
+const nombres = [1, 2, 3, 4, 5];
+const doubles = nombres.map(n => n * 2);
+console.log("Doubles :", doubles);`,
+          solution: `// Testez vos propres idées ici !
+const nombres = [1, 2, 3, 4, 5];
+const doubles = nombres.map(n => n * 2);
+console.log("Doubles :", doubles);`
+        }
+      };
+
+      let currentJsEx = 'map';
+
+      function formatConsoleArg(arg) {
+        if (arg === undefined) return 'undefined';
+        if (arg === null) return 'null';
+        if (typeof arg === 'string') return arg;
+        if (typeof arg === 'function') return '[Function: ' + (arg.name || 'anonyme') + ']';
+        if (arg instanceof Promise) return '[Promise { <pending> }] (ajoutez await !)';
+        try {
+          return JSON.stringify(arg, null, 2);
+        } catch (e) {
+          return String(arg);
+        }
+      }
+
+      function appendConsoleLine(type, args) {
+        const line = document.createElement('div');
+        let badgeCls = 'text-slate-400';
+        let rowCls = 'border-slate-800/80 bg-slate-900/50 text-slate-200';
+        let prefix = '›';
+        if (type === 'warn') {
+          badgeCls = 'text-amber-400';
+          rowCls = 'border-amber-500/30 bg-amber-950/30 text-amber-200';
+          prefix = '⚠';
+        } else if (type === 'error') {
+          badgeCls = 'text-rose-400';
+          rowCls = 'border-rose-500/40 bg-rose-950/40 text-rose-300';
+          prefix = '✖';
+        }
+        line.className = 'px-2.5 py-1.5 rounded-lg border flex items-start gap-2 whitespace-pre-wrap break-words ' + rowCls;
+        const icon = document.createElement('span');
+        icon.className = 'shrink-0 font-bold ' + badgeCls;
+        icon.textContent = prefix;
+        const text = document.createElement('span');
+        text.className = 'flex-1 min-w-0';
+        text.textContent = args.map(formatConsoleArg).join(' ');
+        line.appendChild(icon);
+        line.appendChild(text);
+        jslabConsole.appendChild(line);
+      }
+
+      function loadJsExercise(key) {
+        currentJsEx = key;
+        const ex = JSLAB_EXERCISES[key];
+        if (!ex) return;
+        if (typeof jslabDiffPanel !== 'undefined' && jslabDiffPanel) jslabDiffPanel.classList.add('hidden');
+        jslabExTitle.textContent = ex.title;
+        jslabExDesc.textContent = ex.desc;
+        jslabCode.value = ex.starter;
+        jslabConsole.innerHTML = '<div class="text-xs text-slate-500">Cliquez sur « Exécuter ▶ » pour voir le résultat.</div>';
+        jslabRunStatus.textContent = 'Prêt';
+        jslabRunStatus.className = 'text-[11px] font-mono-code text-slate-400';
+
+        document.querySelectorAll('.jslab-ex-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-js-ex') === key;
+          btn.className = isCurrent
+            ? 'jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition-colors'
+            : 'jslab-ex-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors';
+        });
+      }
+
+      async function runJsLab() {
+        const code = jslabCode.value;
+        jslabConsole.innerHTML = '';
+        jslabRunStatus.textContent = 'Exécution...';
+        jslabRunStatus.className = 'text-[11px] font-mono-code text-indigo-300';
+
+        const sandboxConsole = {
+          log: (...args) => appendConsoleLine('log', args),
+          info: (...args) => appendConsoleLine('log', args),
+          warn: (...args) => appendConsoleLine('warn', args),
+          error: (...args) => appendConsoleLine('error', args),
+          table: (data) => appendConsoleLine('log', [data])
+        };
+
+        const t0 = performance.now();
+        try {
+          const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+          const fn = new AsyncFunction('console', code);
+          await fn(sandboxConsole);
+          const dt = Math.max(1, Math.round(performance.now() - t0));
+          if (!jslabConsole.children.length) {
+            jslabConsole.innerHTML = '<div class="text-xs text-slate-500">Exécuté sans sortie console. Ajoutez console.log(...) pour afficher une valeur.</div>';
+          }
+          jslabRunStatus.textContent = 'Succès (' + dt + ' ms)';
+          jslabRunStatus.className = 'text-[11px] font-mono-code text-emerald-400';
+        } catch (err) {
+          appendConsoleLine('error', [err.name + ': ' + err.message]);
+          jslabRunStatus.textContent = 'Erreur';
+          jslabRunStatus.className = 'text-[11px] font-mono-code text-rose-400';
+        }
+      }
+
+      document.querySelectorAll('.jslab-ex-btn').forEach((btn) => {
+        btn.addEventListener('click', () => loadJsExercise(btn.getAttribute('data-js-ex')));
+      });
+
+      document.getElementById('btn-jslab-run').addEventListener('click', runJsLab);
+      document.getElementById('btn-jslab-clear').addEventListener('click', () => {
+        jslabConsole.innerHTML = '';
+        jslabRunStatus.textContent = 'Console vidée';
+        jslabRunStatus.className = 'text-[11px] font-mono-code text-slate-400';
+      });
+      document.getElementById('btn-jslab-reset').addEventListener('click', () => {
+        loadJsExercise(currentJsEx);
+        showToast('Exercice réinitialisé');
+      });
+      const jslabDiffPanel = document.getElementById('jslab-diff-panel');
+      const jslabDiffBody = document.getElementById('jslab-diff-body');
+
+      function renderJsLabDiff(starterStr, solutionStr) {
+        const isComment = (line) => line.trim().startsWith('//');
+        const oldLines = starterStr.split('\n');
+        const newLines = solutionStr.split('\n');
+
+        // Build LCS on non-comment, non-empty lines to keep natural order
+        const oldClean = oldLines.filter((l) => l.trim() && !isComment(l));
+        const newClean = newLines.filter((l) => l.trim() && !isComment(l));
+
+        const m = oldClean.length;
+        const n = newClean.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = m - 1; i >= 0; i--) {
+          for (let j = n - 1; j >= 0; j--) {
+            dp[i][j] = oldClean[i].trim() === newClean[j].trim()
+              ? 1 + dp[i + 1][j + 1]
+              : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+
+        const rows = [];
+        let i = 0;
+        let j = 0;
+        while (i < m && j < n) {
+          if (oldClean[i].trim() === newClean[j].trim()) {
+            rows.push({ kind: 'ctx', text: newClean[j] });
+            i++;
+            j++;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            rows.push({ kind: 'del', text: oldClean[i] });
+            i++;
+          } else {
+            rows.push({ kind: 'add', text: newClean[j] });
+            j++;
+          }
+        }
+        while (i < m) {
+          rows.push({ kind: 'del', text: oldClean[i] });
+          i++;
+        }
+        while (j < n) {
+          rows.push({ kind: 'add', text: newClean[j] });
+          j++;
+        }
+
+        // Keep any starter/solution comments as neutral context at their relative spot if needed
+        const starterComments = oldLines.filter((l) => isComment(l));
+        if (starterComments.length && rows.length) {
+          const firstChangeIdx = rows.findIndex((r) => r.kind !== 'ctx');
+          const insertAt = firstChangeIdx >= 0 ? firstChangeIdx : rows.length;
+          starterComments.reverse().forEach((c) => {
+            rows.splice(insertAt, 0, { kind: 'ctx', text: c });
+          });
+        }
+
+        jslabDiffBody.innerHTML = rows.map((r) => {
+          if (r.kind === 'add') {
+            return '<div class="px-2 py-0.5 rounded bg-emerald-500/20 border-l-2 border-emerald-400 text-emerald-200 whitespace-pre">+ ' + escapeHtml(r.text) + '</div>';
+          }
+          if (r.kind === 'del') {
+            return '<div class="px-2 py-0.5 rounded bg-rose-500/15 border-l-2 border-rose-400/70 text-rose-300/80 line-through whitespace-pre">- ' + escapeHtml(r.text) + '</div>';
+          }
+          return '<div class="px-2 py-0.5 text-slate-500 whitespace-pre">  ' + escapeHtml(r.text) + '</div>';
+        }).join('');
+        jslabDiffPanel.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-jslab-diff-close').addEventListener('click', () => {
+        jslabDiffPanel.classList.add('hidden');
+      });
+
+      document.getElementById('btn-jslab-solution').addEventListener('click', () => {
+        const ex = JSLAB_EXERCISES[currentJsEx];
+        if (!ex) return;
+        renderJsLabDiff(ex.starter, ex.solution);
+        jslabCode.value = ex.solution;
+        runJsLab();
+        showToast('Solution chargée et différences surlignées');
+      });
+
+      jslabCode.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          runJsLab();
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = jslabCode.selectionStart;
+          const end = jslabCode.selectionEnd;
+          jslabCode.value = jslabCode.value.substring(0, start) + '  ' + jslabCode.value.substring(end);
+          jslabCode.selectionStart = jslabCode.selectionEnd = start + 2;
+        }
+      });
+
+      loadJsExercise('map');
+
+      // ==================== JWT & BASE64 MODULE ====================
+      const jwtInput = document.getElementById('jwt-input');
+      const jwtStatusBar = document.getElementById('jwt-status-bar');
+      const jwtStatusDot = document.getElementById('jwt-status-dot');
+      const jwtStatusText = document.getElementById('jwt-status-text');
+      const jwtExpDetail = document.getElementById('jwt-exp-detail');
+      const jwtHeaderOut = document.getElementById('jwt-header-out');
+      const jwtPayloadOut = document.getElementById('jwt-payload-out');
+      const jwtSignatureOut = document.getElementById('jwt-signature-out');
+
+      let lastJwtHeaderStr = '';
+      let lastJwtPayloadStr = '';
+
+      function utf8ToBase64(str, urlSafe) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        let b64 = btoa(bin);
+        if (urlSafe) {
+          b64 = b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        return b64;
+      }
+
+      function base64ToUtf8(b64) {
+        let norm = b64.trim().replace(/-/g, '+').replace(/_/g, '/');
+        while (norm.length % 4) norm += '=';
+        const bin = atob(norm);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function formatDurationShort(ms) {
+        const absSec = Math.floor(Math.abs(ms) / 1000);
+        const days = Math.floor(absSec / 86400);
+        const hrs = Math.floor((absSec % 86400) / 3600);
+        const mins = Math.floor((absSec % 3600) / 60);
+        if (days > 0) return days + ' j ' + hrs + ' h';
+        if (hrs > 0) return hrs + ' h ' + mins + ' min';
+        if (mins > 0) return mins + ' min';
+        return absSec + ' s';
+      }
+
+      function makeSampleJwt(expired) {
+        const nowSec = Math.floor(Date.now() / 1000);
+        const header = { alg: 'HS256', typ: 'JWT' };
+        const payload = {
+          sub: 'usr_9042',
+          nom: 'Moussa Diop',
+          role: 'developpeur',
+          iat: expired ? nowSec - 7200 : nowSec - 300,
+          exp: expired ? nowSec - 1800 : nowSec + 7200
+        };
+        const h = utf8ToBase64(JSON.stringify(header), true);
+        const p = utf8ToBase64(JSON.stringify(payload), true);
+        return h + '.' + p + '.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+      }
+
+      function inspectJwt() {
+        const raw = jwtInput.value.trim();
+        lastJwtHeaderStr = '';
+        lastJwtPayloadStr = '';
+
+        if (!raw) {
+          jwtStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-slate-900 border-slate-700 text-slate-400';
+          jwtStatusDot.className = 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
+          jwtStatusText.textContent = "En attente d'un token JWT...";
+          jwtExpDetail.textContent = '';
+          jwtHeaderOut.textContent = '';
+          jwtPayloadOut.textContent = '';
+          jwtSignatureOut.textContent = '—';
+          return;
+        }
+
+        const parts = raw.split('.');
+        if (parts.length !== 3 || !parts[0] || !parts[1]) {
+          jwtStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-rose-950/40 border-rose-500/40 text-rose-300';
+          jwtStatusDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+          jwtStatusText.textContent = 'Format JWT invalide (3 parties séparées par des points attendues)';
+          jwtExpDetail.textContent = '';
+          jwtHeaderOut.textContent = '';
+          jwtPayloadOut.textContent = '';
+          jwtSignatureOut.textContent = '—';
+          return;
+        }
+
+        try {
+          const headerObj = JSON.parse(base64ToUtf8(parts[0]));
+          const payloadObj = JSON.parse(base64ToUtf8(parts[1]));
+          lastJwtHeaderStr = JSON.stringify(headerObj, null, 2);
+          lastJwtPayloadStr = JSON.stringify(payloadObj, null, 2);
+
+          jwtHeaderOut.innerHTML = highlightJson(lastJwtHeaderStr);
+          jwtPayloadOut.innerHTML = highlightJson(lastJwtPayloadStr);
+          jwtSignatureOut.textContent = parts[2] || '—';
+
+          if (typeof payloadObj.exp === 'number') {
+            const expMs = payloadObj.exp * 1000;
+            const diff = expMs - Date.now();
+            const expDateStr = new Date(expMs).toLocaleString('fr-FR');
+            if (diff > 0) {
+              jwtStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-emerald-950/30 border-emerald-500/30 text-emerald-300';
+              jwtStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+              jwtStatusText.textContent = 'Token valide (non expiré) — expire dans ' + formatDurationShort(diff);
+              jwtExpDetail.textContent = 'exp : ' + expDateStr;
+            } else {
+              jwtStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-rose-950/40 border-rose-500/40 text-rose-300';
+              jwtStatusDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+              jwtStatusText.textContent = 'Token expiré depuis ' + formatDurationShort(diff);
+              jwtExpDetail.textContent = 'exp : ' + expDateStr;
+            }
+          } else {
+            jwtStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-indigo-950/40 border-indigo-500/40 text-indigo-300';
+            jwtStatusDot.className = 'w-2 h-2 rounded-full bg-indigo-400 shrink-0';
+            jwtStatusText.textContent = 'JWT décodé (aucun champ "exp" présent)';
+            jwtExpDetail.textContent = '';
+          }
+        } catch (err) {
+          jwtStatusBar.className = 'flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs sm:text-sm bg-rose-950/40 border-rose-500/40 text-rose-300';
+          jwtStatusDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+          jwtStatusText.textContent = 'Impossible de décoder le JWT : ' + err.message;
+          jwtExpDetail.textContent = '';
+          jwtHeaderOut.textContent = '';
+          jwtPayloadOut.textContent = '';
+          jwtSignatureOut.textContent = '—';
+        }
+      }
+
+      jwtInput.addEventListener('input', inspectJwt);
+      document.getElementById('btn-jwt-valid').addEventListener('click', () => {
+        jwtInput.value = makeSampleJwt(false);
+        inspectJwt();
+      });
+      document.getElementById('btn-jwt-expired').addEventListener('click', () => {
+        jwtInput.value = makeSampleJwt(true);
+        inspectJwt();
+      });
+      document.getElementById('btn-jwt-clear').addEventListener('click', () => {
+        jwtInput.value = '';
+        inspectJwt();
+      });
+      document.getElementById('btn-jwt-copy-header').addEventListener('click', () => {
+        copyText(lastJwtHeaderStr, 'Header JWT copié');
+      });
+      document.getElementById('btn-jwt-copy-payload').addEventListener('click', () => {
+        copyText(lastJwtPayloadStr, 'Payload JWT copié');
+      });
+
+      // Init JWT with a valid sample
+      jwtInput.value = makeSampleJwt(false);
+      inspectJwt();
+
+      // Base64 Encoder/Decoder
+      const b64Plain = document.getElementById('b64-plain');
+      const b64Encoded = document.getElementById('b64-encoded');
+      const b64UrlSafe = document.getElementById('b64-urlsafe');
+      const b64Error = document.getElementById('b64-error');
+
+      function encodeBase64Action() {
+        b64Error.classList.add('hidden');
+        try {
+          b64Encoded.value = utf8ToBase64(b64Plain.value, b64UrlSafe.checked);
+        } catch (err) {
+          b64Error.textContent = 'Erreur encodage : ' + err.message;
+          b64Error.classList.remove('hidden');
+        }
+      }
+
+      function decodeBase64Action() {
+        b64Error.classList.add('hidden');
+        try {
+          b64Plain.value = base64ToUtf8(b64Encoded.value);
+        } catch (err) {
+          b64Error.textContent = 'Chaîne Base64 invalide : ' + err.message;
+          b64Error.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('btn-b64-encode').addEventListener('click', encodeBase64Action);
+      document.getElementById('btn-b64-decode').addEventListener('click', decodeBase64Action);
+      b64UrlSafe.addEventListener('change', () => {
+        if (b64Plain.value) encodeBase64Action();
+      });
+      document.getElementById('btn-b64-clear').addEventListener('click', () => {
+        b64Plain.value = '';
+        b64Encoded.value = '';
+        b64Error.classList.add('hidden');
+      });
+      document.getElementById('btn-b64-sample').addEventListener('click', () => {
+        b64Plain.value = 'admin@kitcodeur.sn:MotDePasse2026!';
+        encodeBase64Action();
+      });
+      document.getElementById('btn-b64-copy').addEventListener('click', () => {
+        copyText(b64Encoded.value, 'Base64 copié');
+      });
+
+      b64Plain.value = 'admin@kitcodeur.sn:MotDePasse2026!';
+      encodeBase64Action();
+
+      // ==================== REACT HOOKS MODULE ====================
+      const reactMountDot = document.getElementById('react-mount-dot');
+      const reactRenderBadge = document.getElementById('react-render-badge');
+      const reactUnmountedMsg = document.getElementById('react-unmounted-msg');
+      const reactComponentBody = document.getElementById('react-component-body');
+      const reactCountVal = document.getElementById('react-count-val');
+      const reactCodePreview = document.getElementById('react-code-preview');
+      const reactDepNote = document.getElementById('react-dep-note');
+      const reactLog = document.getElementById('react-log');
+      const btnReactMount = document.getElementById('btn-react-mount');
+
+      let reactState = {
+        mounted: true,
+        renderCount: 1,
+        compteur: 0,
+        userId: 1,
+        depMode: 'empty', // 'empty' | 'userId' | 'none'
+        hasActiveEffect: true,
+        lastEffectUserId: 1
+      };
+
+      function addReactLog(kind, title, detail) {
+        const card = document.createElement('div');
+        let styleCls = 'border-slate-800 bg-slate-900/70 text-slate-200';
+        let tagCls = 'text-indigo-300';
+        if (kind === 'effect') {
+          styleCls = 'border-emerald-500/30 bg-emerald-950/25 text-emerald-200';
+          tagCls = 'text-emerald-300';
+        } else if (kind === 'cleanup') {
+          styleCls = 'border-amber-500/30 bg-amber-950/25 text-amber-200';
+          tagCls = 'text-amber-300';
+        } else if (kind === 'skip') {
+          styleCls = 'border-slate-800 bg-slate-950/60 text-slate-400';
+          tagCls = 'text-slate-400';
+        } else if (kind === 'warn') {
+          styleCls = 'border-rose-500/30 bg-rose-950/25 text-rose-200';
+          tagCls = 'text-rose-300';
+        }
+        card.className = 'p-2.5 rounded-lg border text-xs flex flex-col gap-0.5 ' + styleCls;
+        const h = document.createElement('div');
+        h.className = 'font-semibold ' + tagCls;
+        h.textContent = title;
+        const p = document.createElement('div');
+        p.className = 'text-slate-300/90 leading-relaxed';
+        p.textContent = detail;
+        card.appendChild(h);
+        card.appendChild(p);
+        reactLog.prepend(card);
+      }
+
+      function renderReactView() {
+        reactMountDot.className = reactState.mounted
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400'
+          : 'w-2.5 h-2.5 rounded-full bg-slate-500';
+        btnReactMount.textContent = reactState.mounted ? 'Démonter le composant' : 'Monter le composant';
+        btnReactMount.className = reactState.mounted
+          ? 'px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-medium transition-colors'
+          : 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors';
+
+        reactUnmountedMsg.classList.toggle('hidden', reactState.mounted);
+        reactComponentBody.classList.toggle('hidden', !reactState.mounted);
+        reactRenderBadge.textContent = reactState.mounted ? 'Render #' + reactState.renderCount : 'Démonté';
+        reactCountVal.textContent = String(reactState.compteur);
+
+        document.querySelectorAll('.react-uid-btn').forEach((btn) => {
+          const uid = Number(btn.getAttribute('data-uid'));
+          btn.className = uid === reactState.userId
+            ? 'react-uid-btn px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-mono-code'
+            : 'react-uid-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono-code';
+        });
+
+        document.querySelectorAll('.react-dep-btn').forEach((btn) => {
+          const m = btn.getAttribute('data-dep-mode');
+          btn.className = m === reactState.depMode
+            ? 'react-dep-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-mono-code font-medium transition-colors'
+            : 'react-dep-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-code font-medium transition-colors';
+        });
+
+        let depArrayStr = ', []';
+        let noteStr = "S'exécute 1 seule fois au montage";
+        if (reactState.depMode === 'userId') {
+          depArrayStr = ', [userId]';
+          noteStr = "S'exécute au montage + quand userId change";
+        } else if (reactState.depMode === 'none') {
+          depArrayStr = '';
+          noteStr = "S'exécute après CHAQUE render";
+        }
+        reactDepNote.textContent = noteStr;
+
+        reactCodePreview.textContent =
+`function ProfilUtilisateur() {
+  const [compteur, setCompteur] = useState(${reactState.compteur});
+  const [userId, setUserId] = useState(${reactState.userId});
+
+  useEffect(() => {
+    console.log("Effet lancé pour userId =", userId);
+    return () => {
+      console.log("Cleanup avant prochain effet / démontage");
+    };
+  }${depArrayStr});
+
+  return <div>User #{userId} — Clics : {compteur}</div>;
+}`;
+      }
+
+      function triggerReactRender(reason, userIdChanged) {
+        if (!reactState.mounted) return;
+        reactState.renderCount += 1;
+        renderReactView();
+        addReactLog(
+          'render',
+          'Render #' + reactState.renderCount + ' — ' + reason,
+          'Snapshot figé pour ce render : compteur = ' + reactState.compteur + ', userId = ' + reactState.userId + '.'
+        );
+
+        const shouldRunEffect =
+          reactState.depMode === 'none' ||
+          (reactState.depMode === 'userId' && userIdChanged);
+
+        if (shouldRunEffect) {
+          if (reactState.hasActiveEffect) {
+            addReactLog(
+              'cleanup',
+              'Cleanup exécuté',
+              "React nettoie d'abord l'effet précédent (userId = " + reactState.lastEffectUserId + ") avant de relancer le nouveau."
+            );
+          }
+          reactState.hasActiveEffect = true;
+          reactState.lastEffectUserId = reactState.userId;
+          addReactLog(
+            'effect',
+            'useEffect exécuté',
+            reactState.depMode === 'none'
+              ? "Aucun tableau de dépendances : l'effet tourne après chaque render."
+              : "userId a changé (" + reactState.userId + ") : l'effet se relance (ex. appel Axios)."
+          );
+        } else {
+          addReactLog(
+            'skip',
+            'useEffect ignoré',
+            reactState.depMode === 'empty'
+              ? "Tableau [] vide : l'effet ne tourne qu'au montage initial."
+              : "Dépendance [userId] inchangée (toujours " + reactState.userId + ") : React saute l'effet."
+          );
+        }
+      }
+
+      function initReactSim() {
+        reactState = {
+          mounted: true,
+          renderCount: 1,
+          compteur: 0,
+          userId: 1,
+          depMode: reactState.depMode,
+          hasActiveEffect: true,
+          lastEffectUserId: 1
+        };
+        reactLog.innerHTML = '';
+        renderReactView();
+        addReactLog('effect', 'useEffect exécuté (montage)', 'Premier affichage terminé : useEffect se lance pour userId = 1.');
+        addReactLog('render', 'Render #1 (montage initial)', 'React lit les états initiaux : compteur = 0, userId = 1, puis met à jour le DOM.');
+      }
+
+      document.getElementById('btn-react-inc1').addEventListener('click', () => {
+        if (!reactState.mounted) return;
+        reactState.compteur += 1;
+        triggerReactRender('setCompteur(compteur + 1)', false);
+      });
+
+      document.getElementById('btn-react-inc3-stale').addEventListener('click', () => {
+        if (!reactState.mounted) return;
+        const snapshot = reactState.compteur;
+        reactState.compteur = snapshot + 1;
+        triggerReactRender('3× setCompteur(' + snapshot + ' + 1) — Piège snapshot !', false);
+        addReactLog(
+          'warn',
+          'Pourquoi +1 au lieu de +3 ?',
+          'Les 3 appels ont lu la même variable figée compteur = ' + snapshot + ' de ce render, donc tous ont calculé ' + (snapshot + 1) + '.'
+        );
+      });
+
+      document.getElementById('btn-react-inc3-fn').addEventListener('click', () => {
+        if (!reactState.mounted) return;
+        reactState.compteur += 3;
+        triggerReactRender('3× setCompteur(c => c + 1)', false);
+      });
+
+      document.querySelectorAll('.react-uid-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!reactState.mounted) return;
+          const nextId = Number(btn.getAttribute('data-uid'));
+          const changed = nextId !== reactState.userId;
+          reactState.userId = nextId;
+          triggerReactRender('setUserId(' + nextId + ')', changed);
+        });
+      });
+
+      document.querySelectorAll('.react-dep-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          reactState.depMode = btn.getAttribute('data-dep-mode');
+          renderReactView();
+          addReactLog('skip', 'Mode useEffect changé', 'Nouvelle dépendance sélectionnée : ' + reactDepNote.textContent + '.');
+        });
+      });
+
+      btnReactMount.addEventListener('click', () => {
+        if (reactState.mounted) {
+          reactState.mounted = false;
+          renderReactView();
+          if (reactState.hasActiveEffect) {
+            reactState.hasActiveEffect = false;
+            addReactLog('cleanup', 'Démontage + Cleanup exécuté', "Le composant quitte l'écran : React exécute la fonction de nettoyage de useEffect.");
+          }
+        } else {
+          reactState.mounted = true;
+          reactState.renderCount = 1;
+          reactState.hasActiveEffect = true;
+          reactState.lastEffectUserId = reactState.userId;
+          renderReactView();
+          addReactLog('effect', 'useEffect exécuté (nouveau montage)', 'Composant remonté : useEffect se relance avec userId = ' + reactState.userId + '.');
+          addReactLog('render', 'Render #1 (remontage)', 'État courant : compteur = ' + reactState.compteur + ', userId = ' + reactState.userId + '.');
+        }
+      });
+
+      document.getElementById('btn-react-reset').addEventListener('click', initReactSim);
+      document.getElementById('btn-react-clear-log').addEventListener('click', () => {
+        reactLog.innerHTML = '';
+      });
+
+      initReactSim();
+
+      // ==================== API & HTTP MODULE ====================
+      const httpMethodEl = document.getElementById('http-method');
+      const httpUrlEl = document.getElementById('http-url');
+      const httpUseAuthEl = document.getElementById('http-use-auth');
+      const httpTokenEl = document.getElementById('http-token');
+      const httpBodyWrap = document.getElementById('http-body-wrap');
+      const httpBodyEl = document.getElementById('http-body');
+      const httpBodyStatus = document.getElementById('http-body-status');
+      const httpCodeOutput = document.getElementById('http-code-output');
+      const httpStatusSearch = document.getElementById('http-status-search');
+      const httpStatusList = document.getElementById('http-status-list');
+
+      let currentHttpTarget = 'axios';
+
+      const HTTP_CODES = [
+        { code: 200, label: 'OK', cat: '2xx', desc: 'La requête a réussi. Retour standard pour un GET, PUT ou PATCH.' },
+        { code: 201, label: 'Created', cat: '2xx', desc: 'Ressource créée avec succès (idéal en réponse à un POST dans Express).' },
+        { code: 204, label: 'No Content', cat: '2xx', desc: 'Succès sans contenu à renvoyer (souvent utilisé après un DELETE).' },
+        { code: 400, label: 'Bad Request', cat: '4xx', desc: 'Données envoyées invalides ou champ manquant dans req.body.' },
+        { code: 401, label: 'Unauthorized', cat: '4xx', desc: 'Authentification requise : token JWT absent, invalide ou expiré.' },
+        { code: 403, label: 'Forbidden', cat: '4xx', desc: 'Vous êtes connecté, mais votre rôle ne permet pas cette action.' },
+        { code: 404, label: 'Not Found', cat: '4xx', desc: 'URL inexistante côté Express ou ressource introuvable en base.' },
+        { code: 409, label: 'Conflict', cat: '4xx', desc: "Conflit de données (ex: e-mail déjà utilisé lors de l'inscription)." },
+        { code: 422, label: 'Unprocessable Entity', cat: '4xx', desc: 'JSON bien formé mais règles métier non respectées (validation).' },
+        { code: 429, label: 'Too Many Requests', cat: '4xx', desc: 'Trop de requêtes envoyées en peu de temps (rate limit).' },
+        { code: 500, label: 'Internal Server Error', cat: '5xx', desc: 'Bug ou exception non gérée côté serveur Express / base de données.' },
+        { code: 502, label: 'Bad Gateway', cat: '5xx', desc: "Le proxy (Nginx, Vercel, Render) n'arrive pas à joindre votre serveur." },
+        { code: 503, label: 'Service Unavailable', cat: '5xx', desc: 'Serveur temporairement indisponible ou en redémarrage.' }
+      ];
+
+      function hasRequestBody(method) {
+        return method === 'POST' || method === 'PUT' || method === 'PATCH';
+      }
+
+      function generateHttpCode() {
+        const method = httpMethodEl.value;
+        const url = httpUrlEl.value.trim() || 'https://api.exemple.com/v1/items';
+        const useAuth = httpUseAuthEl.checked;
+        const token = httpTokenEl.value.trim() || 'VOTRE_TOKEN_JWT';
+        const withBody = hasRequestBody(method);
+
+        httpBodyWrap.classList.toggle('hidden', !withBody);
+
+        let parsedBody = {};
+        if (withBody) {
+          try {
+            parsedBody = JSON.parse(httpBodyEl.value || '{}');
+            httpBodyStatus.textContent = 'JSON valide';
+            httpBodyStatus.className = 'text-[11px] font-mono-code text-emerald-400';
+          } catch (e) {
+            httpBodyStatus.textContent = 'JSON invalide : ' + e.message;
+            httpBodyStatus.className = 'text-[11px] font-mono-code text-rose-400';
+          }
+        }
+
+        const bodyLiteral = JSON.stringify(parsedBody, null, 2);
+
+        if (currentHttpTarget === 'axios') {
+          const headers = [];
+          if (withBody) headers.push('      "Content-Type": "application/json"');
+          if (useAuth) headers.push('      Authorization: `Bearer ${token}`');
+          const tokenLine = useAuth ? 'const token = "' + token + '";\n\n' : '';
+          const configBlock = headers.length
+            ? ',\n  {\n    headers: {\n' + headers.join(',\n') + '\n    }\n  }'
+            : '';
+          const lower = method.toLowerCase();
+          const indentedBody = bodyLiteral.replace(/\n/g, '\n    ');
+          const callLine = withBody
+            ? '  const { data } = await axios.' + lower + '(\n    "' + url + '",\n    ' + indentedBody + configBlock.replace(/\n/g, '\n  ') + '\n  );'
+            : '  const { data } = await axios.' + lower + '("' + url + '"' + configBlock.replace(/\n/g, '\n  ') + ');';
+
+          httpCodeOutput.textContent =
+            tokenLine +
+            'try {\n' +
+            callLine + '\n' +
+            '  console.log("Réponse :", data);\n' +
+            '} catch (err) {\n' +
+            '  // Axios rejette automatiquement les statuts 4xx et 5xx\n' +
+            '  console.error("Statut :", err.response?.status, err.response?.data || err.message);\n' +
+            '}';
+        } else if (currentHttpTarget === 'fetch') {
+          const headers = [];
+          if (withBody) headers.push('      "Content-Type": "application/json"');
+          if (useAuth) headers.push('      Authorization: `Bearer ${token}`');
+          const tokenLine = useAuth ? 'const token = "' + token + '";\n\n' : '';
+          const opts = ['    method: "' + method + '"'];
+          if (headers.length) opts.push('    headers: {\n' + headers.join(',\n') + '\n    }');
+          if (withBody) opts.push('    body: JSON.stringify(' + bodyLiteral.replace(/\n/g, '\n    ') + ')');
+
+          httpCodeOutput.textContent =
+            tokenLine +
+            'try {\n' +
+            '  const res = await fetch("' + url + '", {\n' +
+            opts.join(',\n') + '\n' +
+            '  });\n\n' +
+            '  // Contrairement à Axios, fetch() ne jette pas d\'erreur sur 404 ou 500\n' +
+            '  if (!res.ok) {\n' +
+            '    throw new Error(`Erreur HTTP ${res.status}`);\n' +
+            '  }\n\n' +
+            '  const data = await res.json();\n' +
+            '  console.log("Réponse :", data);\n' +
+            '} catch (err) {\n' +
+            '  console.error("Échec requête :", err.message);\n' +
+            '}';
+        } else {
+          let routePath = '/api/v1/items';
+          try {
+            routePath = new URL(url).pathname || '/api/v1/items';
+          } catch (e) {
+            if (url.startsWith('/')) routePath = url;
+          }
+          const lower = method.toLowerCase();
+          const authComment = useAuth ? '  // Vérifier req.headers.authorization (Bearer token) via un middleware\n' : '';
+          const bodyLine = withBody
+            ? '  const payload = req.body;\n  // Étape métier : valider payload et enregistrer en base\n  return res.status(201).json({ succes: true, data: payload });'
+            : (method === 'DELETE'
+              ? '  // Étape métier : supprimer la ressource en base\n  return res.status(204).send();'
+              : '  // Étape métier : récupérer les données depuis la base\n  return res.status(200).json({ succes: true, data: [] });');
+
+          httpCodeOutput.textContent =
+            '// Côté serveur Express (pensez à app.use(express.json()))\n' +
+            'app.' + lower + '("' + routePath + '", async (req, res) => {\n' +
+            '  try {\n' +
+            authComment + bodyLine + '\n' +
+            '  } catch (err) {\n' +
+            '    console.error(err);\n' +
+            '    return res.status(500).json({ erreur: "Erreur interne du serveur" });\n' +
+            '  }\n' +
+            '});';
+        }
+      }
+
+      function renderHttpStatusList() {
+        const q = httpStatusSearch.value.trim().toLowerCase();
+        const filtered = HTTP_CODES.filter((item) =>
+          !q ||
+          String(item.code).includes(q) ||
+          item.label.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q)
+        );
+        if (!filtered.length) {
+          httpStatusList.innerHTML = '<div class="text-xs text-slate-500">Aucun code HTTP ne correspond à votre recherche.</div>';
+          return;
+        }
+        httpStatusList.innerHTML = filtered.map((item) => {
+          let badgeCls = 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300';
+          if (item.cat === '4xx') badgeCls = 'bg-amber-500/15 border-amber-500/30 text-amber-300';
+          if (item.cat === '5xx') badgeCls = 'bg-rose-500/15 border-rose-500/30 text-rose-300';
+          return (
+            '<div class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 flex flex-col gap-1">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="px-2 py-0.5 rounded border text-xs font-mono-code font-bold ' + badgeCls + '">' + item.code + '</span>' +
+                '<span class="text-xs font-semibold text-slate-200">' + escapeHtml(item.label) + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-400 leading-relaxed">' + escapeHtml(item.desc) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function applyHttpPreset(preset) {
+        if (preset === 'get') {
+          httpMethodEl.value = 'GET';
+          httpUrlEl.value = 'https://api.allopro.sn/api/v1/artisans?ville=Dakar';
+          httpUseAuthEl.checked = false;
+        } else if (preset === 'post') {
+          httpMethodEl.value = 'POST';
+          httpUrlEl.value = 'https://api.allopro.sn/api/v1/demandes';
+          httpUseAuthEl.checked = true;
+          httpTokenEl.value = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+          httpBodyEl.value = JSON.stringify({ service: 'Plomberie', quartier: 'Plateau', urgent: true }, null, 2);
+        } else if (preset === 'delete') {
+          httpMethodEl.value = 'DELETE';
+          httpUrlEl.value = 'https://api.allopro.sn/api/v1/demandes/42';
+          httpUseAuthEl.checked = true;
+        }
+        generateHttpCode();
+      }
+
+      document.querySelectorAll('.http-target-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentHttpTarget = btn.getAttribute('data-http-target');
+          document.querySelectorAll('.http-target-btn').forEach((b) => {
+            b.className = b.getAttribute('data-http-target') === currentHttpTarget
+              ? 'http-target-btn px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-100 transition-colors'
+              : 'http-target-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors';
+          });
+          generateHttpCode();
+        });
+      });
+
+      document.querySelectorAll('.http-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyHttpPreset(btn.getAttribute('data-http-preset')));
+      });
+
+      [httpMethodEl, httpUrlEl, httpUseAuthEl, httpTokenEl, httpBodyEl].forEach((el) => {
+        el.addEventListener('input', generateHttpCode);
+        el.addEventListener('change', generateHttpCode);
+      });
+
+      httpStatusSearch.addEventListener('input', renderHttpStatusList);
+      document.getElementById('btn-http-copy').addEventListener('click', () => {
+        copyText(httpCodeOutput.textContent, 'Code copié');
+      });
+
+      applyHttpPreset('post');
+      renderHttpStatusList();
+
+      // ==================== DOCKER MODULE ====================
+      const dockerNodeEl = document.getElementById('docker-node');
+      const dockerPmEl = document.getElementById('docker-pm');
+      const dockerPortEl = document.getElementById('docker-port');
+      const dockerOutputEl = document.getElementById('docker-output');
+      const dockerExplainListEl = document.getElementById('docker-explain-list');
+      const dockerCommandsListEl = document.getElementById('docker-commands-list');
+
+      let currentDockerStack = 'express';
+
+      function renderDockerGenerator() {
+        const nodeTag = dockerNodeEl.value;
+        const pm = dockerPmEl.value;
+        const port = Number(dockerPortEl.value) || 3000;
+
+        let installCmd = 'npm ci --only=production';
+        let buildInstallCmd = 'npm ci';
+        let copyPkg = 'COPY package*.json ./';
+        let runBuild = 'npm run build';
+        let startCmd = '["npm", "start"]';
+
+        if (pm === 'pnpm') {
+          copyPkg = 'COPY package.json pnpm-lock.yaml ./';
+          buildInstallCmd = 'corepack enable && pnpm install --frozen-lockfile';
+          installCmd = 'corepack enable && pnpm install --prod --frozen-lockfile';
+          runBuild = 'pnpm build';
+          startCmd = '["pnpm", "start"]';
+        } else if (pm === 'yarn') {
+          copyPkg = 'COPY package.json yarn.lock ./';
+          buildInstallCmd = 'yarn install --frozen-lockfile';
+          installCmd = 'yarn install --production --frozen-lockfile';
+          runBuild = 'yarn build';
+          startCmd = '["yarn", "start"]';
+        }
+
+        let lines = [];
+        let explanations = [];
+
+        if (currentDockerStack === 'express') {
+          lines = [
+            'FROM node:' + nodeTag,
+            'WORKDIR /app',
+            copyPkg,
+            'RUN ' + installCmd,
+            'COPY . .',
+            'EXPOSE ' + port,
+            'CMD ' + startCmd
+          ];
+          explanations = [
+            { cmd: 'FROM node:' + nodeTag, text: "Télécharge l'image officielle Node.js comme base pour votre conteneur." },
+            { cmd: 'WORKDIR /app', text: 'Crée et sélectionne le dossier /app à l\'intérieur du conteneur.' },
+            { cmd: copyPkg, text: 'Copie uniquement les fichiers de dépendances en premier pour profiter du cache Docker.' },
+            { cmd: 'RUN ' + installCmd, text: 'Installe les paquets nécessaires sans les dépendances de développement.' },
+            { cmd: 'COPY . .', text: 'Copie tout le reste de votre code source Express dans /app (pensez à un .dockerignore pour node_modules).' },
+            { cmd: 'EXPOSE ' + port, text: 'Documente le port sur lequel votre serveur Express écoute.' },
+            { cmd: 'CMD ' + startCmd, text: 'Lance l\'application quand le conteneur démarre.' }
+          ];
+        } else {
+          lines = [
+            '# Étape 1 : Build de l\'application Next.js',
+            'FROM node:' + nodeTag + ' AS builder',
+            'WORKDIR /app',
+            copyPkg,
+            'RUN ' + buildInstallCmd,
+            'COPY . .',
+            'RUN ' + runBuild,
+            '',
+            '# Étape 2 : Image finale légère pour la production',
+            'FROM node:' + nodeTag + ' AS runner',
+            'WORKDIR /app',
+            'ENV NODE_ENV=production',
+            'COPY --from=builder /app/package*.json ./',
+            'COPY --from=builder /app/.next ./.next',
+            'COPY --from=builder /app/public ./public',
+            'COPY --from=builder /app/node_modules ./node_modules',
+            'EXPOSE ' + port,
+            'CMD ' + startCmd
+          ];
+          explanations = [
+            { cmd: 'FROM ... AS builder', text: 'Première étape temporaire dédiée à la compilation de Next.js.' },
+            { cmd: 'RUN ' + runBuild, text: 'Compile les pages et génère le dossier optimisé .next.' },
+            { cmd: 'FROM ... AS runner', text: 'Repart d\'une image propre pour obtenir un conteneur final plus léger.' },
+            { cmd: 'ENV NODE_ENV=production', text: 'Active les optimisations de production de Node.js et Next.js.' },
+            { cmd: 'COPY --from=builder ...', text: 'Récupère uniquement le build (.next, public, node_modules) sans le code inutile.' },
+            { cmd: 'EXPOSE ' + port + ' / CMD', text: 'Ouvre le port Next.js et démarre le serveur de production.' }
+          ];
+        }
+
+        dockerOutputEl.textContent = lines.join('\n');
+
+        dockerExplainListEl.innerHTML = explanations.map((item) =>
+          '<div class="p-2 rounded-lg bg-slate-900/70 border border-slate-800 flex flex-col gap-0.5">' +
+            '<code class="text-[11px] font-mono-code text-indigo-300">' + escapeHtml(item.cmd) + '</code>' +
+            '<span class="text-xs text-slate-300 leading-relaxed">' + escapeHtml(item.text) + '</span>' +
+          '</div>'
+        ).join('');
+
+        const commands = [
+          {
+            title: '1. Construire l\'image Docker',
+            cmd: 'docker build -t mon-app .',
+            desc: 'Lit le Dockerfile du dossier courant (.) et crée une image nommée mon-app.'
+          },
+          {
+            title: '2. Lancer le conteneur avec un fichier .env',
+            cmd: 'docker run -d -p ' + port + ':' + port + ' --env-file .env --name app-prod mon-app',
+            desc: 'Démarre l\'app en arrière-plan (-d), relie votre port local au port du conteneur et charge les variables .env.'
+          },
+          {
+            title: '3. Voir les conteneurs actifs',
+            cmd: 'docker ps',
+            desc: 'Affiche l\'ID, le statut et les ports de tous les conteneurs qui tournent.'
+          },
+          {
+            title: '4. Suivre les logs en direct',
+            cmd: 'docker logs -f app-prod',
+            desc: 'Affiche les console.log() et erreurs du serveur en temps réel.'
+          },
+          {
+            title: '5. Ouvrir un terminal dans le conteneur',
+            cmd: 'docker exec -it app-prod sh',
+            desc: 'Permet d\'inspecter les fichiers ou tester une commande à l\'intérieur du conteneur.'
+          },
+          {
+            title: '6. Arrêter et supprimer le conteneur',
+            cmd: 'docker stop app-prod && docker rm app-prod',
+            desc: 'Stoppe proprement le conteneur puis le nettoie avant un nouveau déploiement.'
+          }
+        ];
+
+        dockerCommandsListEl.innerHTML = commands.map((c, idx) =>
+          '<div class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 flex flex-col gap-1.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-semibold text-slate-200">' + escapeHtml(c.title) + '</span>' +
+              '<button type="button" data-docker-cmd-idx="' + idx + '" class="docker-cmd-copy px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] transition-colors">Copier</button>' +
+            '</div>' +
+            '<code class="text-[11px] font-mono-code text-indigo-300 bg-slate-950/70 px-2 py-1.5 rounded border border-slate-800/80 break-all">' + escapeHtml(c.cmd) + '</code>' +
+            '<p class="text-[11px] text-slate-400 leading-relaxed">' + escapeHtml(c.desc) + '</p>' +
+          '</div>'
+        ).join('');
+
+        dockerCommandsListEl.querySelectorAll('.docker-cmd-copy').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-docker-cmd-idx'));
+            copyText(commands[idx].cmd, 'Commande copiée');
+          });
+        });
+      }
+
+      document.querySelectorAll('.docker-stack-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentDockerStack = btn.getAttribute('data-docker-stack');
+          document.querySelectorAll('.docker-stack-btn').forEach((b) => {
+            b.className = b.getAttribute('data-docker-stack') === currentDockerStack
+              ? 'docker-stack-btn px-2.5 py-1 rounded-md bg-indigo-600 text-white font-medium transition-colors'
+              : 'docker-stack-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors';
+          });
+          renderDockerGenerator();
+        });
+      });
+
+      [dockerNodeEl, dockerPmEl, dockerPortEl].forEach((el) => {
+        el.addEventListener('input', renderDockerGenerator);
+        el.addEventListener('change', renderDockerGenerator);
+      });
+
+      document.getElementById('btn-docker-copy').addEventListener('click', () => {
+        copyText(dockerOutputEl.textContent, 'Dockerfile copié');
+      });
+
+      renderDockerGenerator();
+
+      // ==================== HTML / CSS / JS (L1) MODULE ====================
+      const webEditor = document.getElementById('web-editor');
+      const webPreview = document.getElementById('web-preview');
+      const webExTitle = document.getElementById('web-ex-title');
+      const webExDesc = document.getElementById('web-ex-desc');
+      const webLevelsBar = document.getElementById('web-levels-bar');
+      const webLevelPills = document.getElementById('web-level-pills');
+      const webCheckFeedback = document.getElementById('web-check-feedback');
+      const webGlobalProgress = document.getElementById('web-global-progress');
+      const webTwToggle = document.getElementById('web-tailwind-toggle');
+      const webTwBadge = document.getElementById('web-tw-badge');
+      const webMiniConsole = document.getElementById('web-mini-console');
+
+      const WEB_TRACKS = {
+        html: [
+          {
+            title: 'HTML Niv. 1 — Titres et paragraphes',
+            desc: 'Créez un titre principal <h1>, un sous-titre <h2> et un paragraphe <p> contenant chacun du texte.',
+            defaultLang: 'html',
+            starter: {
+              html: '<h1>Bienvenue sur ma page</h1>\n<!-- Ajoutez un <h2> et un <p> ci-dessous -->\n',
+              css: 'body { font-family: sans-serif; padding: 20px; color: #0f172a; }\nh1 { color: #4f46e5; }',
+              js: ''
+            },
+            solution: {
+              html: '<h1>Bienvenue sur ma page</h1>\n<h2>Licence 1 Informatique</h2>\n<p>Je découvre la structure HTML pas à pas.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; color: #0f172a; }\nh1 { color: #4f46e5; }',
+              js: ''
+            },
+            checkCode: 'const h1=document.querySelector("h1"),h2=document.querySelector("h2"),p=document.querySelector("p"); if(!h1||!h1.textContent.trim()) return {ok:false,msg:"Il manque un <h1> non vide."}; if(!h2||!h2.textContent.trim()) return {ok:false,msg:"Ajoutez un sous-titre <h2> non vide."}; if(!p||!p.textContent.trim()) return {ok:false,msg:"Ajoutez un paragraphe <p> non vide."}; return {ok:true,msg:"Bravo ! Titres et paragraphe bien structurés."};'
+          },
+          {
+            title: 'HTML Niv. 2 — Listes à puces',
+            desc: 'Créez une liste <ul> contenant au moins 3 éléments <li> (par exemple vos 3 matières préférées).',
+            defaultLang: 'html',
+            starter: {
+              html: '<h2>Mes matières</h2>\n<ul>\n  <li>HTML &amp; CSS</li>\n  <!-- Ajoutez encore au moins 2 éléments <li> -->\n</ul>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: ''
+            },
+            solution: {
+              html: '<h2>Mes matières</h2>\n<ul>\n  <li>HTML &amp; CSS</li>\n  <li>JavaScript</li>\n  <li>Langage C</li>\n</ul>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: ''
+            },
+            checkCode: 'const items=[...document.querySelectorAll("ul li")].filter(li=>li.textContent.trim().length>0); if(items.length<3) return {ok:false,msg:"La liste <ul> doit contenir au moins 3 <li> non vides (trouvé : "+items.length+")."}; return {ok:true,msg:"Parfait ! Votre liste contient "+items.length+" éléments."};'
+          },
+          {
+            title: 'HTML Niv. 3 — Liens et images',
+            desc: 'Ajoutez un lien <a href="https://..."> avec du texte, ainsi qu\'une image <img> avec un attribut alt descriptif.',
+            defaultLang: 'html',
+            starter: {
+              html: '<h2>Ressources utiles</h2>\n<p>Visitez <a href="https://developer.mozilla.org">MDN Web Docs</a></p>\n<!-- Ajoutez une balise <img src="..." alt="..."> ci-dessous -->\n',
+              css: 'body { font-family: sans-serif; padding: 20px; } img { max-width: 120px; border-radius: 8px; display: block; margin-top: 10px; }',
+              js: ''
+            },
+            solution: {
+              html: '<h2>Ressources utiles</h2>\n<p>Visitez <a href="https://developer.mozilla.org">MDN Web Docs</a></p>\n<img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'80\'%3E%3Crect width=\'120\' height=\'80\' fill=\'%234f46e5\'/%3E%3Ctext x=\'50%25\' y=\'55%25\' fill=\'white\' font-size=\'16\' text-anchor=\'middle\' font-family=\'sans-serif\'%3EKitCodeur%3C/text%3E%3C/svg%3E" alt="Logo KitCodeur" />',
+              css: 'body { font-family: sans-serif; padding: 20px; } img { max-width: 120px; border-radius: 8px; display: block; margin-top: 10px; }',
+              js: ''
+            },
+            checkCode: 'const a=document.querySelector("a[href]"),img=document.querySelector("img"); if(!a||!a.getAttribute("href").trim()||!a.textContent.trim()) return {ok:false,msg:"Ajoutez un lien <a href=\'...\'> avec du texte."}; if(!img||!img.getAttribute("alt")||!img.getAttribute("alt").trim()) return {ok:false,msg:"Ajoutez une balise <img> avec un attribut alt non vide."}; return {ok:true,msg:"Validé ! Lien et image avec texte alternatif présents."};'
+          },
+          {
+            title: 'HTML Niv. 4 — Formulaire de contact',
+            desc: 'Créez un <form> contenant au moins un <label>, un champ <input> et un bouton <button>.',
+            defaultLang: 'html',
+            starter: {
+              html: '<h2>Inscription</h2>\n<form>\n  <label for="email">Votre e-mail :</label>\n  <!-- Ajoutez un <input> et un <button> -->\n</form>',
+              css: 'body { font-family: sans-serif; padding: 20px; } form { display: flex; flex-direction: column; gap: 8px; max-width: 280px; } input, button { padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; } button { background: #4f46e5; color: white; border: none; }',
+              js: ''
+            },
+            solution: {
+              html: '<h2>Inscription</h2>\n<form>\n  <label for="email">Votre e-mail :</label>\n  <input id="email" type="email" placeholder="awa@exemple.sn" />\n  <button type="submit">Envoyer</button>\n</form>',
+              css: 'body { font-family: sans-serif; padding: 20px; } form { display: flex; flex-direction: column; gap: 8px; max-width: 280px; } input, button { padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; } button { background: #4f46e5; color: white; border: none; }',
+              js: ''
+            },
+            checkCode: 'const f=document.querySelector("form"); if(!f) return {ok:false,msg:"Il manque la balise <form>."}; if(!f.querySelector("label")||!f.querySelector("input")||!f.querySelector("button")) return {ok:false,msg:"Le <form> doit contenir un <label>, un <input> et un <button>."}; return {ok:true,msg:"Super ! Formulaire complet."};'
+          },
+          {
+            title: 'HTML Niv. 5 — Tableau de notes',
+            desc: 'Construisez un <table> avec au moins 2 lignes <tr>, des en-têtes <th> et des cellules <td>.',
+            defaultLang: 'html',
+            starter: {
+              html: '<table>\n  <tr>\n    <th>Matière</th>\n    <th>Note</th>\n  </tr>\n  <!-- Ajoutez une ligne <tr> avec deux <td> -->\n</table>',
+              css: 'body { font-family: sans-serif; padding: 20px; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; } th { background: #f1f5f9; }',
+              js: ''
+            },
+            solution: {
+              html: '<table>\n  <tr>\n    <th>Matière</th>\n    <th>Note</th>\n  </tr>\n  <tr>\n    <td>Algorithmique C</td>\n    <td>16 / 20</td>\n  </tr>\n</table>',
+              css: 'body { font-family: sans-serif; padding: 20px; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; } th { background: #f1f5f9; }',
+              js: ''
+            },
+            checkCode: 'const t=document.querySelector("table"); if(!t) return {ok:false,msg:"Ajoutez une balise <table>."}; if(t.querySelectorAll("tr").length<2||t.querySelectorAll("th").length<2||t.querySelectorAll("td").length<2) return {ok:false,msg:"Le tableau doit avoir au moins 2 <tr>, 2 <th> et 2 <td>."}; return {ok:true,msg:"Tableau validé !"};'
+          },
+          {
+            title: 'HTML Niv. 6 — Page sémantique complète',
+            desc: 'Organisez la page avec les 4 balises sémantiques : <header>, <main>, <section> (dans main) et <footer>.',
+            defaultLang: 'html',
+            starter: {
+              html: '<header><h1>Mon Portfolio L1</h1></header>\n<!-- Ajoutez <main> contenant une <section>, puis <footer> -->\n',
+              css: 'body { font-family: sans-serif; padding: 20px; } header, main, footer { padding: 12px; border: 1px dashed #94a3b8; margin-bottom: 8px; border-radius: 6px; }',
+              js: ''
+            },
+            solution: {
+              html: '<header><h1>Mon Portfolio L1</h1></header>\n<main>\n  <section>\n    <h2>À propos</h2>\n    <p>Étudiant passionné par le web.</p>\n  </section>\n</main>\n<footer><p>© 2026</p></footer>',
+              css: 'body { font-family: sans-serif; padding: 20px; } header, main, footer { padding: 12px; border: 1px dashed #94a3b8; margin-bottom: 8px; border-radius: 6px; }',
+              js: ''
+            },
+            checkCode: 'if(!document.querySelector("header")||!document.querySelector("main")||!document.querySelector("section")||!document.querySelector("footer")) return {ok:false,msg:"Il faut les 4 balises : <header>, <main>, <section> et <footer>."}; return {ok:true,msg:"Félicitations ! Parcours HTML terminé."};'
+          }
+        ],
+        css: [
+          {
+            title: 'CSS Niv. 1 — Couleurs, taille et alignement',
+            desc: 'Dans l\'onglet CSS, donnez à .titre une couleur autre que noir, une taille (font-size) d\'au moins 24px et text-align: center.',
+            defaultLang: 'css',
+            starter: {
+              html: '<h1 class="titre">Atelier CSS</h1>\n<p>Observez le changement en direct.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.titre {\n  /* Ajoutez color, font-size (>= 24px) et text-align: center */\n}',
+              js: ''
+            },
+            solution: {
+              html: '<h1 class="titre">Atelier CSS</h1>\n<p>Observez le changement en direct.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.titre {\n  color: #4f46e5;\n  font-size: 28px;\n  text-align: center;\n}',
+              js: ''
+            },
+            checkCode: 'const el=document.querySelector(".titre"); if(!el) return {ok:false,msg:"Ne supprimez pas .titre."}; const cs=getComputedStyle(el); if(cs.color==="rgb(0, 0, 0)") return {ok:false,msg:"Changez la couleur de .titre."}; if(parseFloat(cs.fontSize)<24) return {ok:false,msg:"font-size doit être >= 24px."}; if(cs.textAlign!=="center") return {ok:false,msg:"Ajoutez text-align: center."}; return {ok:true,msg:"Bravo ! Typographie maîtrisée."};'
+          },
+          {
+            title: 'CSS Niv. 2 — Le Box Model (padding, border, radius)',
+            desc: 'Sur .carte, ajoutez padding: 20px (ou >= 16px), une bordure visible (border: 2px solid #4f46e5) et border-radius >= 8px.',
+            defaultLang: 'css',
+            starter: {
+              html: '<div class="carte">Ma première carte stylée</div>',
+              css: 'body { font-family: sans-serif; padding: 20px; background: #f8fafc; }\n.carte {\n  background: #e0e7ff;\n  /* Ajoutez padding, border et border-radius */\n}',
+              js: ''
+            },
+            solution: {
+              html: '<div class="carte">Ma première carte stylée</div>',
+              css: 'body { font-family: sans-serif; padding: 20px; background: #f8fafc; }\n.carte {\n  background: #e0e7ff;\n  padding: 20px;\n  border: 2px solid #4f46e5;\n  border-radius: 12px;\n}',
+              js: ''
+            },
+            checkCode: 'const el=document.querySelector(".carte"); const cs=el&&getComputedStyle(el); if(!cs) return {ok:false,msg:"Élément .carte manquant."}; if(parseFloat(cs.paddingTop)<16) return {ok:false,msg:"Ajoutez un padding >= 16px."}; if(parseFloat(cs.borderTopWidth)<1) return {ok:false,msg:"Ajoutez une bordure visible (border)."}; if(parseFloat(cs.borderTopLeftRadius)<8) return {ok:false,msg:"Ajoutez border-radius >= 8px."}; return {ok:true,msg:"Parfait ! Le Box Model est validé."};'
+          },
+          {
+            title: 'CSS Niv. 3 — Sélecteur #id et effet :hover',
+            desc: 'Stylez le bouton #bouton et ajoutez une règle #bouton:hover pour changer son apparence au survol de la souris.',
+            defaultLang: 'css',
+            starter: {
+              html: '<button id="bouton">Passez la souris ici</button>',
+              css: 'body { font-family: sans-serif; padding: 24px; }\n#bouton {\n  background: #4f46e5;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 8px;\n  cursor: pointer;\n}\n/* Ajoutez #bouton:hover { ... } ci-dessous */\n',
+              js: ''
+            },
+            solution: {
+              html: '<button id="bouton">Passez la souris ici</button>',
+              css: 'body { font-family: sans-serif; padding: 24px; }\n#bouton {\n  background: #4f46e5;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 8px;\n  cursor: pointer;\n}\n#bouton:hover {\n  background: #4338ca;\n  transform: scale(1.03);\n}',
+              js: ''
+            },
+            checkCode: 'const cssText=document.getElementById("user-css")?.textContent||""; if(!cssText.includes("#bouton")||!cssText.includes(":hover")) return {ok:false,msg:"Ajoutez une règle #bouton:hover dans le CSS."}; return {ok:true,msg:"Validé ! Testez le survol dans l\'aperçu."};'
+          },
+          {
+            title: 'CSS Niv. 4 — Aligner avec Flexbox',
+            desc: 'Sur .conteneur, activez display: flex, justify-content: center et gap: 12px (>= 10px) pour centrer les 3 blocs côte à côte.',
+            defaultLang: 'css',
+            starter: {
+              html: '<div class="conteneur">\n  <div class="bloc">A</div>\n  <div class="bloc">B</div>\n  <div class="bloc">C</div>\n</div>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.conteneur {\n  background: #f1f5f9;\n  padding: 16px;\n  border-radius: 10px;\n  /* Activez display: flex, justify-content: center et gap */\n}\n.bloc { background: #4f46e5; color: white; padding: 14px 20px; border-radius: 8px; font-weight: bold; }',
+              js: ''
+            },
+            solution: {
+              html: '<div class="conteneur">\n  <div class="bloc">A</div>\n  <div class="bloc">B</div>\n  <div class="bloc">C</div>\n</div>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.conteneur {\n  background: #f1f5f9;\n  padding: 16px;\n  border-radius: 10px;\n  display: flex;\n  justify-content: center;\n  gap: 12px;\n}\n.bloc { background: #4f46e5; color: white; padding: 14px 20px; border-radius: 8px; font-weight: bold; }',
+              js: ''
+            },
+            checkCode: 'const el=document.querySelector(".conteneur"); const cs=el&&getComputedStyle(el); if(!cs||cs.display!=="flex") return {ok:false,msg:"Activez display: flex sur .conteneur."}; if(cs.justifyContent!=="center") return {ok:false,msg:"Ajoutez justify-content: center."}; if(parseFloat(cs.gap)<10) return {ok:false,msg:"Ajoutez gap >= 10px."}; return {ok:true,msg:"Flexbox maîtrisé !"};'
+          },
+          {
+            title: 'CSS Niv. 5 — Grille avec CSS Grid',
+            desc: 'Transformez .grille en grille à 2 colonnes (display: grid; grid-template-columns: 1fr 1fr; gap: 12px;).',
+            defaultLang: 'css',
+            starter: {
+              html: '<div class="grille">\n  <div class="case">1</div>\n  <div class="case">2</div>\n  <div class="case">3</div>\n  <div class="case">4</div>\n</div>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.grille {\n  /* Ajoutez display: grid, grid-template-columns et gap */\n}\n.case { background: #0ea5e9; color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; }',
+              js: ''
+            },
+            solution: {
+              html: '<div class="grille">\n  <div class="case">1</div>\n  <div class="case">2</div>\n  <div class="case">3</div>\n  <div class="case">4</div>\n</div>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.grille {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n.case { background: #0ea5e9; color: white; padding: 16px; text-align: center; border-radius: 8px; font-weight: bold; }',
+              js: ''
+            },
+            checkCode: 'const el=document.querySelector(".grille"); const cs=el&&getComputedStyle(el); if(!cs||cs.display!=="grid") return {ok:false,msg:"Activez display: grid sur .grille."}; const cols=cs.gridTemplateColumns.trim().split(/\\s+/).length; if(cols<2) return {ok:false,msg:"Définissez au moins 2 colonnes avec grid-template-columns."}; if(!(parseFloat(cs.gap)>0)) return {ok:false,msg:"Ajoutez un gap > 0."}; return {ok:true,msg:"CSS Grid validé !"};'
+          },
+          {
+            title: 'CSS Niv. 6 — Responsive (max-width & @media)',
+            desc: 'Limitez la largeur de .page avec max-width: 500px (<= 600px) et ajoutez une règle @media (max-width: 600px) { ... }.',
+            defaultLang: 'css',
+            starter: {
+              html: '<div class="page"><h2>Contenu adaptatif</h2><p>Ce bloc ne dépasse jamais 500px.</p></div>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.page {\n  background: #f1f5f9;\n  padding: 20px;\n  margin: 0 auto;\n  /* Ajoutez max-width: 500px */\n}\n/* Ajoutez une @media query ci-dessous */\n',
+              js: ''
+            },
+            solution: {
+              html: '<div class="page"><h2>Contenu adaptatif</h2><p>Ce bloc ne dépasse jamais 500px.</p></div>',
+              css: 'body { font-family: sans-serif; padding: 20px; }\n.page {\n  background: #f1f5f9;\n  padding: 20px;\n  margin: 0 auto;\n  max-width: 500px;\n}\n@media (max-width: 600px) {\n  .page { background: #e0e7ff; }\n}',
+              js: ''
+            },
+            checkCode: 'const el=document.querySelector(".page"); const cs=el&&getComputedStyle(el); const cssText=document.getElementById("user-css")?.textContent||""; if(!cs||cs.maxWidth==="none"||parseFloat(cs.maxWidth)>600) return {ok:false,msg:"Ajoutez max-width <= 600px sur .page."}; if(!cssText.includes("@media")) return {ok:false,msg:"Ajoutez une règle @media dans votre CSS."}; return {ok:true,msg:"Félicitations ! Parcours CSS terminé."};'
+          }
+        ],
+        js: [
+          {
+            title: 'JS Niv. 1 — Variables et condition if / else',
+            desc: 'Vérifiez la variable note : si note >= 10, affichez "Admis" avec console.log(), sinon affichez "Ajourné".',
+            defaultLang: 'js',
+            starter: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'const note = 14;\n// Écrivez votre condition if (note >= 10) ... else ...\n'
+            },
+            solution: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'const note = 14;\nif (note >= 10) {\n  console.log("Admis");\n} else {\n  console.log("Ajourné");\n}'
+            },
+            checkCode: 'const ok=__logs.some(l=>l.includes("Admis")||l.includes("Ajourné")); return ok?{ok:true,msg:"Condition validée !"}:{ok:false,msg:"Affichez \\"Admis\\" ou \\"Ajourné\\" avec console.log()."};'
+          },
+          {
+            title: 'JS Niv. 2 — Fonction et boucle for',
+            desc: 'Créez une fonction carre(n) et utilisez une boucle for pour afficher les carrés de 1, 2 et 3 (soit 1, 4 et 9) dans la console.',
+            defaultLang: 'js',
+            starter: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'function carre(n) {\n  return n * n;\n}\n\n// Boucle for de i = 1 à 3 avec console.log(carre(i))\n'
+            },
+            solution: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'function carre(n) {\n  return n * n;\n}\n\nfor (let i = 1; i <= 3; i++) {\n  console.log(carre(i));\n}'
+            },
+            checkCode: 'const j=__logs.join(" "); return (j.includes("1")&&j.includes("4")&&j.includes("9"))?{ok:true,msg:"Boucle et fonction validées !"}:{ok:false,msg:"Affichez 1, 4 et 9 dans la console avec une boucle for."};'
+          },
+          {
+            title: 'JS Niv. 3 — Tableaux : filter() et map()',
+            desc: 'À partir de [5, 12, 8, 20], gardez les nombres >= 10 avec .filter(), puis doublez-les avec .map() pour afficher [24, 40].',
+            defaultLang: 'js',
+            starter: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'const nombres = [5, 12, 8, 20];\n// Filtrez >= 10 puis doublez avec .map()\nconst resultat = nombres;\nconsole.log(resultat);'
+            },
+            solution: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'const nombres = [5, 12, 8, 20];\nconst resultat = nombres.filter(n => n >= 10).map(n => n * 2);\nconsole.log(resultat);'
+            },
+            checkCode: 'const j=__logs.join(" "); return (j.includes("24")&&j.includes("40")&&!j.includes("10"))?{ok:true,msg:"Parfait ! filter() et map() maîtrisés."}:{ok:false,msg:"Le résultat affiché doit contenir 24 et 40 (sans 10 ni 16)."};'
+          },
+          {
+            title: 'JS Niv. 4 — Objets et destructuration',
+            desc: 'Utilisez la destructuration const { nom, filiere } = etudiant; et affichez nom et filiere avec console.log().',
+            defaultLang: 'js',
+            starter: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'const etudiant = { nom: "Fatou", filiere: "L1 Info", age: 19 };\n// Extrayez nom et filiere par destructuration puis affichez-les\n'
+            },
+            solution: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'const etudiant = { nom: "Fatou", filiere: "L1 Info", age: 19 };\nconst { nom, filiere } = etudiant;\nconsole.log(nom, "-", filiere);'
+            },
+            checkCode: 'const j=__logs.join(" "); return (j.includes("Fatou")&&j.includes("L1 Info"))?{ok:true,msg:"Destructuration validée !"}:{ok:false,msg:"Affichez Fatou et L1 Info dans la console."};'
+          },
+          {
+            title: 'JS Niv. 5 — DOM et événement click',
+            desc: 'Ajoutez btn.addEventListener("click", ...) pour modifier #msg. Cliquez ensuite sur le bouton dans l\'aperçu avant de vérifier !',
+            defaultLang: 'js',
+            starter: {
+              html: '<p id="msg">En attente de clic...</p>\n<button id="btn">Cliquer ici</button>',
+              css: 'body { font-family: sans-serif; padding: 24px; } button { background: #4f46e5; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }',
+              js: 'const btn = document.getElementById("btn");\nconst msg = document.getElementById("msg");\n\n// Ajoutez btn.addEventListener("click", () => { ... })\n'
+            },
+            solution: {
+              html: '<p id="msg">En attente de clic...</p>\n<button id="btn">Cliquer ici</button>',
+              css: 'body { font-family: sans-serif; padding: 24px; } button { background: #4f46e5; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }',
+              js: 'const btn = document.getElementById("btn");\nconst msg = document.getElementById("msg");\nbtn.addEventListener("click", () => {\n  msg.textContent = "Bouton cliqué !";\n  msg.style.color = "#059669";\n});'
+            },
+            checkCode: 'const m=document.getElementById("msg"); return (m&&m.textContent.trim()!=="En attente de clic...")?{ok:true,msg:"Interaction DOM validée !"}:{ok:false,msg:"Cliquez sur le bouton dans l\'aperçu pour modifier #msg."};'
+          },
+          {
+            title: 'JS Niv. 6 — Asynchrone avec async / await',
+            desc: 'Appelez await chargerProfil() dans une fonction async et affichez profil.nom ("Ibrahima") avec console.log().',
+            defaultLang: 'js',
+            starter: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'function chargerProfil() {\n  return Promise.resolve({ nom: "Ibrahima", niveau: "L1" });\n}\n\nasync function demarrer() {\n  // Utilisez await chargerProfil() et console.log(profil.nom)\n}\ndemarrer();'
+            },
+            solution: {
+              html: '<p>Regardez la console JS ci-dessous.</p>',
+              css: 'body { font-family: sans-serif; padding: 20px; }',
+              js: 'function chargerProfil() {\n  return Promise.resolve({ nom: "Ibrahima", niveau: "L1" });\n}\n\nasync function demarrer() {\n  const profil = await chargerProfil();\n  console.log("Profil :", profil.nom);\n}\ndemarrer();'
+            },
+            checkCode: 'return __logs.join(" ").includes("Ibrahima")?{ok:true,msg:"Félicitations ! Parcours JavaScript terminé."}:{ok:false,msg:"Affichez Ibrahima avec await chargerProfil()."};'
+          }
+        ]
+      };
+
+      const WEB_FREE = {
+        title: 'Mode libre — HTML, CSS, Tailwind & JS',
+        desc: 'Espace libre pour vos TP ou prototypes. Activez Tailwind CSS en haut à droite si vous voulez utiliser ses classes utilitaires.',
+        defaultLang: 'html',
+        starter: {
+          html: '<div class="carte">\n  <h1>Espace libre</h1>\n  <p>Testez votre HTML, CSS, Tailwind ou JS ici !</p>\n</div>',
+          css: 'body { font-family: sans-serif; padding: 24px; color: #0f172a; }\n.carte { background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #e2e8f0; }',
+          js: 'console.log("Mode libre prêt !");'
+        }
+      };
+
+      const PROGRESS_KEY = 'kitcodeur_web_progress_v1';
+      let webProgress = { html: [], css: [], js: [] };
+      try {
+        const saved = localStorage.getItem(PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.html) && Array.isArray(parsed.css) && Array.isArray(parsed.js)) {
+            webProgress = parsed;
+          }
+        }
+      } catch (e) {}
+
+      function saveWebProgress() {
+        try {
+          localStorage.setItem(PROGRESS_KEY, JSON.stringify(webProgress));
+        } catch (e) {}
+      }
+
+      let currentWebTrack = 'html';
+      let currentWebLevel = 0;
+      let currentWebLang = 'html';
+      let webBuffers = { html: '', css: '', js: '' };
+      let webDebounceTimer = null;
+
+      function isLevelCompleted(track, idx) {
+        return Array.isArray(webProgress[track]) && webProgress[track].includes(idx);
+      }
+
+      function isLevelUnlocked(track, idx) {
+        if (idx === 0) return true;
+        return isLevelCompleted(track, idx - 1);
+      }
+
+      function renderProgressHeader() {
+        const hDone = webProgress.html.length;
+        const cDone = webProgress.css.length;
+        const jDone = webProgress.js.length;
+        const total = hDone + cDone + jDone;
+        webGlobalProgress.textContent = total + ' / 18 validés';
+
+        const labels = { html: 'HTML (' + hDone + '/6)', css: 'CSS (' + cDone + '/6)', js: 'JavaScript (' + jDone + '/6)', free: 'Mode libre' };
+        document.querySelectorAll('.web-track-btn').forEach((btn) => {
+          const t = btn.getAttribute('data-web-track');
+          btn.textContent = labels[t];
+          btn.className = t === currentWebTrack
+            ? 'web-track-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition-colors'
+            : 'web-track-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors';
+        });
+
+        webLevelsBar.classList.toggle('hidden', currentWebTrack === 'free');
+        if (currentWebTrack !== 'free') {
+          const levels = WEB_TRACKS[currentWebTrack];
+          webLevelPills.innerHTML = levels.map((_, idx) => {
+            const done = isLevelCompleted(currentWebTrack, idx);
+            const unlocked = isLevelUnlocked(currentWebTrack, idx);
+            const active = idx === currentWebLevel;
+            let cls = 'px-2.5 py-1 rounded-md border font-medium transition-colors ';
+            let text = 'Niv ' + (idx + 1);
+            if (done) text = '✓ Niv ' + (idx + 1);
+            else if (!unlocked) text = '🔒 Niv ' + (idx + 1);
+
+            if (active) cls += 'bg-indigo-600 border-indigo-500 text-white';
+            else if (done) cls += 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/50';
+            else if (unlocked) cls += 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700';
+            else cls += 'bg-slate-950 border-slate-800 text-slate-500 cursor-not-allowed opacity-70';
+
+            return '<button type="button" data-web-lvl="' + idx + '" class="' + cls + '"' + (unlocked ? '' : ' disabled') + '>' + text + '</button>';
+          }).join('');
+
+          webLevelPills.querySelectorAll('button[data-web-lvl]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-web-lvl'));
+              if (isLevelUnlocked(currentWebTrack, idx)) {
+                loadWebExercise(currentWebTrack, idx, false);
+              }
+            });
+          });
+        }
+      }
+
+      function updateWebPreview() {
+        webMiniConsole.innerHTML = '<span class="text-slate-500">Console JS : prête</span>';
+        const twTag = webTwToggle.checked ? '<scr' + 'ipt src="https://cdn.tailwindcss.com/3.4.17"></scr' + 'ipt>' : '';
+        webTwBadge.classList.toggle('hidden', !webTwToggle.checked);
+        const safeJs = webBuffers.js.replace(/<\/script>/gi, '<\\/script>');
+        const checkSrc = currentWebTrack !== 'free' ? WEB_TRACKS[currentWebTrack][currentWebLevel].checkCode : 'return {ok:true,msg:""};';
+
+        const doc =
+          '<!DOCTYPE html><html><he' + 'ad><meta charset="UTF-8">' +
+          twTag +
+          '<style id="user-css">' +
+          webBuffers.css +
+          '</style></he' + 'ad><bo' + 'dy>' +
+          webBuffers.html +
+          '<scr' + 'ipt>' +
+          'var __logs=[];' +
+          'var __origLog=console.log;' +
+          'console.log=function(){var a=[].slice.call(arguments).map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x);}catch(e){return String(x);}});__logs.push(a.join(" "));window.parent.postMessage({type:"web-log",line:a.join(" ")},"*");if(__origLog)__origLog.apply(console,arguments);};' +
+          'try{\n' +
+          safeJs +
+          '\n}catch(err){window.parent.postMessage({type:"web-err",line:err.message},"*");var d=document.createElement("div");d.style.cssText="margin-top:12px;padding:8px 12px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;font-family:monospace;font-size:12px;";d.textContent="Erreur JS : "+err.message;document.body.appendChild(d);}' +
+          'window.addEventListener("message",function(e){if(e.data&&e.data.type==="web-check"){try{var fn=new Function("__logs", ' + JSON.stringify(checkSrc) + ');var res=fn(__logs);window.parent.postMessage({type:"web-check-result",track:e.data.track,level:e.data.level,ok:!!res.ok,msg:res.msg||""},"*");}catch(err){window.parent.postMessage({type:"web-check-result",track:e.data.track,level:e.data.level,ok:false,msg:"Erreur vérification : "+err.message},"*");}}});' +
+          '</scr' + 'ipt></bo' + 'dy></ht' + 'ml>';
+        webPreview.srcdoc = doc;
+      }
+
+      window.addEventListener('message', (e) => {
+        if (!e.data || !e.data.type) return;
+        if (e.data.type === 'web-log') {
+          if (webMiniConsole.querySelector('.text-slate-500')) webMiniConsole.innerHTML = '';
+          const row = document.createElement('div');
+          row.className = 'text-emerald-300';
+          row.textContent = '› ' + e.data.line;
+          webMiniConsole.appendChild(row);
+        } else if (e.data.type === 'web-err') {
+          if (webMiniConsole.querySelector('.text-slate-500')) webMiniConsole.innerHTML = '';
+          const row = document.createElement('div');
+          row.className = 'text-rose-400';
+          row.textContent = '✖ ' + e.data.line;
+          webMiniConsole.appendChild(row);
+        } else if (e.data.type === 'web-check-result') {
+          webCheckFeedback.classList.remove('hidden');
+          if (e.data.ok) {
+            webCheckFeedback.className = 'mt-1 px-3 py-1.5 rounded-md text-xs font-medium border bg-emerald-950/40 border-emerald-500/40 text-emerald-300';
+            webCheckFeedback.textContent = '✅ ' + e.data.msg;
+            if (e.data.track !== 'free' && !isLevelCompleted(e.data.track, e.data.level)) {
+              webProgress[e.data.track].push(e.data.level);
+              saveWebProgress();
+              renderProgressHeader();
+              showToast('Niveau ' + (e.data.level + 1) + ' validé !');
+            }
+          } else {
+            webCheckFeedback.className = 'mt-1 px-3 py-1.5 rounded-md text-xs font-medium border bg-rose-950/40 border-rose-500/40 text-rose-300';
+            webCheckFeedback.textContent = '✖ ' + e.data.msg;
+          }
+        }
+      });
+
+      function syncWebLangButtons() {
+        document.querySelectorAll('.web-lang-btn').forEach((btn) => {
+          const lang = btn.getAttribute('data-web-lang');
+          const colorCls = lang === 'html' ? 'text-orange-300' : (lang === 'css' ? 'text-sky-300' : 'text-amber-300');
+          btn.className = lang === currentWebLang
+            ? 'web-lang-btn px-2.5 py-1 text-xs font-mono-code font-medium rounded-md bg-slate-800 ' + colorCls + ' transition-colors'
+            : 'web-lang-btn px-2.5 py-1 text-xs font-mono-code font-medium rounded-md text-slate-400 hover:text-slate-200 transition-colors';
+        });
+        webEditor.value = webBuffers[currentWebLang] || '';
+      }
+
+      function loadWebExercise(track, levelIdx, useSolution) {
+        currentWebTrack = track;
+        currentWebLevel = levelIdx;
+        webCheckFeedback.classList.add('hidden');
+
+        const ex = track === 'free' ? WEB_FREE : WEB_TRACKS[track][levelIdx];
+        if (!ex) return;
+        const data = (useSolution && ex.solution) ? ex.solution : ex.starter;
+
+        webExTitle.textContent = ex.title;
+        webExDesc.textContent = ex.desc;
+        webBuffers = { html: data.html, css: data.css, js: data.js };
+        currentWebLang = ex.defaultLang || 'html';
+
+        renderProgressHeader();
+        syncWebLangButtons();
+        updateWebPreview();
+      }
+
+      document.querySelectorAll('.web-track-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-web-track');
+          if (t === 'free') {
+            loadWebExercise('free', 0, false);
+          } else {
+            // Open first incomplete unlocked level
+            const doneCount = webProgress[t].length;
+            const targetIdx = Math.min(doneCount, WEB_TRACKS[t].length - 1);
+            loadWebExercise(t, targetIdx, false);
+          }
+        });
+      });
+
+      document.querySelectorAll('.web-lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          webBuffers[currentWebLang] = webEditor.value;
+          currentWebLang = btn.getAttribute('data-web-lang');
+          syncWebLangButtons();
+        });
+      });
+
+      webEditor.addEventListener('input', () => {
+        webBuffers[currentWebLang] = webEditor.value;
+        if (webDebounceTimer) clearTimeout(webDebounceTimer);
+        webDebounceTimer = setTimeout(updateWebPreview, 250);
+      });
+
+      webEditor.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = webEditor.selectionStart;
+          const end = webEditor.selectionEnd;
+          webEditor.value = webEditor.value.substring(0, start) + '  ' + webEditor.value.substring(end);
+          webEditor.selectionStart = webEditor.selectionEnd = start + 2;
+          webBuffers[currentWebLang] = webEditor.value;
+        }
+      });
+
+      webTwToggle.addEventListener('change', updateWebPreview);
+
+      document.getElementById('btn-web-run').addEventListener('click', () => {
+        webBuffers[currentWebLang] = webEditor.value;
+        updateWebPreview();
+      });
+
+      document.getElementById('btn-web-check').addEventListener('click', () => {
+        if (currentWebTrack === 'free') return;
+        if (webPreview.contentWindow) {
+          webPreview.contentWindow.postMessage({ type: 'web-check', track: currentWebTrack, level: currentWebLevel }, '*');
+        }
+      });
+
+      document.getElementById('btn-web-reset').addEventListener('click', () => {
+        loadWebExercise(currentWebTrack, currentWebLevel, false);
+        showToast('Niveau réinitialisé');
+      });
+
+      document.getElementById('btn-web-solution').addEventListener('click', () => {
+        loadWebExercise(currentWebTrack, currentWebLevel, true);
+        showToast('Solution chargée');
+      });
+
+      document.getElementById('btn-web-reset-all').addEventListener('click', () => {
+        webProgress = { html: [], css: [], js: [] };
+        saveWebProgress();
+        loadWebExercise('html', 0, false);
+        showToast('Progression remise à zéro');
+      });
+
+      loadWebExercise('html', 0, false);
+      switchMainTab('web');
+    })();
+  </script>
+</body>
+</html>
