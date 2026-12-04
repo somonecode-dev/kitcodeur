@@ -1,29 +1,15 @@
-&lt;div align=&quot;center&quot;&gt;
-
 [KitCodeur Typing Banner](https://www.google.com/search?q=https%3A%2F%2Fkitcodeur.vercel.app)
 
-&lt;p&gt;
-  &lt;strong&gt;L&#39;atelier interactif et la boîte à outils tout-en-un pour apprendre et coder plus vite, directement dans votre navigateur.&lt;/strong&gt;
-&lt;/p&gt;
+**L'atelier interactif et la boîte à outils tout-en-un pour apprendre et coder plus vite, directement dans votre navigateur.**
 
-&lt;p&gt;
-  &lt;a href=&quot;https://kitcodeur.vercel.app&quot;&gt;
-    &lt;img src=&quot;https://img.shields.io/badge/🚀_Ouvrir_l&#39;application-KitCodeur-6366F1?style=for-the-badge&quot; alt=&quot;Ouvrir KitCodeur&quot; /&gt;
-  &lt;/a&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white&quot; alt=&quot;HTML5&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&amp;logo=tailwind-css&amp;logoColor=white&quot; alt=&quot;Tailwind CSS&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black&quot; alt=&quot;JavaScript&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge&quot; alt=&quot;100% Client-Side&quot; /&gt;
-&lt;/p&gt;
-
-&lt;/div&gt;
+[Ouvrir KitCodeur](https://www.google.com/search?q=https%3A%2F%2Fkitcodeur.vercel.app)    
 
 ---
 
 ## Pourquoi KitCodeur ?
 
 **KitCodeur** réunit dans une interface sombre, rapide et sans inscription :
-1. **Un espace d'entraînement progressif** pour les débutants (Licence 1 / autodidactes) qui veulent pratiquer **HTML, CSS, Tailwind et JavaScript** avec aperçu navigateur en direct.
+1. **Un espace d'entraînement progressif** pour les débutants qui veulent pratiquer **HTML, CSS, Tailwind et JavaScript** avec aperçu navigateur en direct.
 2. **Des utilitaires du quotidien** pour les développeurs web qui travaillent avec **React, Express, Axios, Next.js et Docker**.
 
 > **Confidentialité totale :** tout s'exécute directement dans votre navigateur. Aucune donnée (JSON, token JWT, code) n'est envoyée sur un serveur externe.
@@ -51,7 +37,7 @@ Tout tient dans **un seul fichier autonome** (`index.html`), sans étape de buil
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/someonecode-dev/kitcodeur.git
+git clone https://github.com/somonecode-dev/kitcodeur.git
 
 # 2. Ouvrir le dossier et lancer index.html
 cd kitcodeur
@@ -63,5 +49,5 @@ Vous pouvez ouvrir `index.html` directement dans votre navigateur, via **Live Se
 
 ## Auteur
 
-Créé et maintenu par **[@someonecode-dev](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fsomeonecode-dev)**.
+Créé et maintenu par **[@somonecode-dev](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fsomonecode-dev)**.
 Si ce projet vous aide dans votre apprentissage ou votre quotidien, n'hésitez pas à lui laisser une étoile ⭐ sur GitHub !
