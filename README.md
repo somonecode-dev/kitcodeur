@@ -1,8 +1,8 @@
-[[https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=F59E0B&center=true&vCenter=true&width=720&lines=KitCodeur+%E2%80%94+Bo%C3%AEte+%C3%A0+outils+D%C3%A9veloppeur;18+ateliers+pratiques+HTML%2C+CSS%2C+Tailwind+%26+JS;JSON+%E2%80%A2+Regex+%E2%80%A2+React+Hooks+%E2%80%A2+API+%26+HTTP+%E2%80%A2+JWT+%26+Docker]](https://kitcodeur.vercel.app/)
+[[https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=F59E0B&center=true&vCenter=true&width=700&lines=KitCodeur+-+Boite+a+outils+Developpeur;18+ateliers+pratiques+HTML%2C+CSS%2C+Tailwind+%26+JS;JSON+-+Regex+-+React+Hooks+-+API+HTTP+-+JWT+-+Docker]](https://kitcodeur.vercel.app/)
 
 **L'atelier interactif et la boîte à outils tout-en-un pour apprendre et coder plus vite, directement dans votre navigateur.**
 
-[[https://img.shields.io/badge/Ouvrir_l_application-KitCodeur-6366F1?style=for-the-badge]](https://kitcodeur.vercel.app/) [[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)] [[https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)] [[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)] [[https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge](https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge)]
+[[https://img.shields.io/badge/Ouvrir_l_application-KitCodeur-6366F1?style=for-the-badge]](https://kitcodeur.vercel.app/) [https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white] [https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white] [https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black] [https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge]
 
 ---
 
@@ -36,10 +36,7 @@
 Tout tient dans **un seul fichier autonome** (`index.html`), sans étape de build ni dépendances locales :
 
 ```bash
-# 1. Cloner le dépôt
-git clone https://github.com/somonecode-dev/kitcodeur.git
-
-# 2. Ouvrir le dossier et lancer index.html
+git clone [https://github.com/somonecode-dev/kitcodeur.git](https://github.com/somonecode-dev/kitcodeur.git)
 cd kitcodeur
 ```
 
