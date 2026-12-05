@@ -1,15 +1,15 @@
-[KitCodeur Typing Banner](https://www.google.com/search?q=https%3A%2F%2Fkitcodeur.vercel.app)
+[[https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=F59E0B&center=true&vCenter=true&width=720&lines=KitCodeur+%E2%80%94+Bo%C3%AEte+%C3%A0+outils+D%C3%A9veloppeur;18+ateliers+pratiques+HTML%2C+CSS%2C+Tailwind+%26+JS;JSON+%E2%80%A2+Regex+%E2%80%A2+React+Hooks+%E2%80%A2+API+%26+HTTP+%E2%80%A2+JWT+%26+Docker]](https://kitcodeur.vercel.app/)
 
 **L'atelier interactif et la boîte à outils tout-en-un pour apprendre et coder plus vite, directement dans votre navigateur.**
 
-[Ouvrir KitCodeur](https://www.google.com/search?q=https%3A%2F%2Fkitcodeur.vercel.app)    
+[[https://img.shields.io/badge/Ouvrir_l_application-KitCodeur-6366F1?style=for-the-badge]](https://kitcodeur.vercel.app/) [[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)] [[https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)] [[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)] [[https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge](https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge)]
 
 ---
 
 ## Pourquoi KitCodeur ?
 
 **KitCodeur** réunit dans une interface sombre, rapide et sans inscription :
-1. **Un espace d'entraînement progressif** pour les débutants qui veulent pratiquer **HTML, CSS, Tailwind et JavaScript** avec aperçu navigateur en direct.
+1. **Un espace d'entraînement progressif** pour les débutants (Licence 1 / autodidactes) qui veulent pratiquer **HTML, CSS, Tailwind et JavaScript** avec aperçu navigateur en direct.
 2. **Des utilitaires du quotidien** pour les développeurs web qui travaillent avec **React, Express, Axios, Next.js et Docker**.
 
 > **Confidentialité totale :** tout s'exécute directement dans votre navigateur. Aucune donnée (JSON, token JWT, code) n'est envoyée sur un serveur externe.
@@ -49,5 +49,5 @@ Vous pouvez ouvrir `index.html` directement dans votre navigateur, via **Live Se
 
 ## Auteur
 
-Créé et maintenu par **[@somonecode-dev](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fsomonecode-dev)**.
+Créé et maintenu par **[@somonecode-dev](https://github.com/somonecode-dev)**.
 Si ce projet vous aide dans votre apprentissage ou votre quotidien, n'hésitez pas à lui laisser une étoile ⭐ sur GitHub !
