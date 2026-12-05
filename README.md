@@ -5,10 +5,10 @@
 **L'atelier interactif et la boîte à outils tout-en-un pour apprendre et coder plus vite, directement dans votre navigateur.**
 
 [![Ouvrir l'application](https://img.shields.io/badge/Ouvrir_l%27application-KitCodeur-6366F1?style=for-the-badge)](https://kitcodeur.vercel.app/)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![100% Client-Side](https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/fr/docs/Web/HTML)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/fr/docs/Web/JavaScript)
+[![100% Client-Side](https://img.shields.io/badge/100%25_Client--Side-10B981?style=for-the-badge)](#pourquoi-kitcodeur-)
 
 </div>
 
